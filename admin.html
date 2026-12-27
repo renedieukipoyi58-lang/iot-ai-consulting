@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b24"><title>Business Portal | IoT AI Consulting</title>
+<style>
+:root{--navy:#071b24;--deep:#0d303b;--mint:#56e0b5;--paper:#f3f7f6;--ink:#142e37;--muted:#647980;--line:#dce7e4;--white:#fff;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column}.brand{font-weight:850;font-size:19px;letter-spacing:-.5px;padding:4px 12px 30px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--mint)}.side nav{display:grid;gap:5px}.side nav button{background:transparent;border:0;color:#c6d8db;text-align:left;padding:12px;border-radius:7px}.side nav button.active,.side nav button:hover{background:#143a43;color:var(--mint)}.side-foot{margin-top:auto;padding:16px 12px;color:#8da7ad;font-size:12px}.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:12px}.top strong{font-size:15px}.user{font-size:12px;color:var(--muted);display:flex;gap:12px;align-items:center}.content{padding:32px;max-width:1450px;margin:auto}.muted{color:var(--muted)}h1{font-size:29px;letter-spacing:-1px;margin:0 0 5px}h2{font-size:19px;margin:0}.sub{color:var(--muted);margin:0 0 25px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:24px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:19px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:27px;margin-top:7px;letter-spacing:-1px}.panel{padding:0;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}.panel-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.primary{background:var(--mint);color:var(--navy);border:0;border-radius:7px;padding:10px 15px;font-weight:750}.secondary{background:white;border:1px solid var(--line);border-radius:7px;padding:9px 13px;color:var(--ink)}.danger{color:var(--red);border:1px solid #f0c7c4;background:white;border-radius:6px;padding:6px 9px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:13px 17px;border-bottom:1px solid #edf1f0;font-size:13px;white-space:nowrap}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;background:#fbfdfc}td strong{font-weight:650}.pill{background:#edf6f2;color:#167354;border-radius:20px;padding:4px 9px;font-size:11px}.empty{padding:38px;text-align:center;color:var(--muted)}.login{max-width:430px;margin:9vh auto;background:white;border:1px solid var(--line);border-radius:14px;padding:32px;box-shadow:0 15px 50px #102b3510}.login h1{font-size:26px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:700;color:#4d626a}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8d5;border-radius:7px;padding:11px;background:white;color:var(--ink)}.field textarea{min-height:85px;resize:vertical}.login .primary{width:100%;margin-top:10px;padding:12px}.msg{font-size:13px;margin-top:13px;color:#167354}.error{color:var(--red)}.overlay{position:fixed;inset:0;background:#06171eb8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.overlay.show{display:flex}.modal{background:white;border-radius:12px;width:min(600px,100%);max-height:90vh;overflow:auto;padding:23px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.modal .wide{grid-column:1/-1}.actions{display:flex;gap:8px}.hint{font-size:12px;color:var(--muted);margin-top:8px}.mobile-head{display:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{padding:12px;position:sticky;top:0;z-index:4}.brand{padding:4px 10px 12px}.side nav{display:flex;overflow:auto}.side nav button{white-space:nowrap;padding:9px 11px}.side-foot{display:none}.top{height:58px;padding:0 17px}.content{padding:22px 15px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats{gap:9px}.stat{padding:14px}.stat b{font-size:22px}.panel-head{align-items:flex-start}.modal form{grid-template-columns:1fr}.modal .wide{grid-column:auto}.user span{display:none}}
+</style></head><body>
+<div id="loginView" class="login" style="display:none"><div class="brand" style="color:#071b24;padding:0 0 22px">IoT AI<small>CONSULTING · BUSINESS PORTAL</small></div><h1>Welcome back.</h1><p class="sub">Sign in securely using the magic link sent to your authorized company email.</p><form id="loginForm"><div class="field"><label for="email">Company email</label><input id="email" type="email" autocomplete="email" required placeholder="you@company.com"></div><button class="primary" type="submit">Send sign-in link</button></form><div id="loginMsg" class="msg"></div><p class="hint">Access is restricted to accounts already created by the company administrator.</p><p class="hint"><a href="index.html">← Return to company website</a></p></div>
+<div id="app" class="shell" style="display:none"><aside class="side"><div class="brand">IoT AI<small>CONSULTING · OPERATIONS</small></div><nav id="nav">
+<button data-page="overview" class="active">▦ &nbsp; Overview</button><button data-page="clients">♙ &nbsp; Clients</button><button data-page="projects">▤ &nbsp; Projects</button><button data-page="contractors">♧ &nbsp; Contractors</button><button data-page="invoices">＄ &nbsp; Invoices</button><button data-page="expenses">↗ &nbsp; Expenses</button><button data-page="activities">☷ &nbsp; Follow-ups</button></nav><div class="side-foot">Private company workspace<br>Access controlled by role permissions.</div></aside>
+<main class="main"><header class="top"><strong id="pageTitle">Executive overview</strong><div class="user"><span id="userEmail"></span><button class="secondary" id="logout">Sign out</button></div></header><div class="content" id="page"></div></main></div>
+<div class="overlay" id="overlay"><div class="modal"><div class="modal-head"><h2 id="modalTitle">New record</h2><button class="secondary" id="closeModal">Close</button></div><form id="recordForm"></form></div></div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const supabase=createClient('https://vaxdchvbebuqkegbsgnk.supabase.co','sb_publishable_Ae-aQxxw1RmbOMl3lXwGHQ_4ixbhf0j');
+const $=s=>document.querySelector(s), page=$('#page');
+let currentUser=null, currentProfile=null, activePage='overview', editing=null, rows=[];
+const config={
+clients:{title:'Clients',table:'clients',fields:[['name','Client / contact name','text',true],['company','Company','text'],['email','Email','email'],['phone','Phone','tel'],['status','Relationship status','select',['lead','prospect','active','inactive']],['notes','Notes','textarea']],cols:['name','company','email','status']},
+projects:{title:'Projects',table:'projects',fields:[['name','Project name','text',true],['client_id','Client','client'],['description','Description','textarea'],['status','Project status','select',['planning','active','on_hold','completed','cancelled']],['start_date','Start date','date'],['due_date','Due date','date'],['budget','Budget (USD)','number']],cols:['name','status','start_date','due_date','budget']},
+contractors:{title:'Contractors',table:'contractors',fields:[['full_name','Full name','text',true],['email','Email','email'],['phone','Phone','tel'],['specialty','Specialty','text'],['status','Application status','select',['applicant','reviewing','approved','active','inactive']],['cv_storage_path','CV / resume','file'],['notes','Internal notes','textarea']],cols:['full_name','specialty','email','status']},
+invoices:{title:'Invoices',table:'invoices',fields:[['invoice_number','Invoice number','text',true],['client_id','Client','client'],['project_id','Project','project'],['amount','Amount (USD)','number',true],['currency','Currency','select',['USD','EUR','GBP']],['status','Invoice status','select',['draft','sent','paid','overdue','void']],['issue_date','Issue date','date'],['due_date','Due date','date'],['paid_at','Paid at','date'],['notes','Notes','textarea']],cols:['invoice_number','amount','status','issue_date','due_date']},
+expenses:{title:'Expenses',table:'expenses',fields:[['vendor','Vendor','text',true],['category','Category','text'],['project_id','Project','project'],['amount','Amount (USD)','number',true],['currency','Currency','select',['USD','EUR','GBP']],['expense_date','Expense date','date'],['notes','Notes','textarea']],cols:['vendor','category','amount','expense_date','project_id']},
+activities:{title:'Follow-ups',table:'activities',fields:[['subject','Subject','text',true],['activity_type','Type','select',['call','email','meeting','note','task']],['client_id','Client','client'],['project_id','Project','project'],['details','Details','textarea'],['next_action_at','Next action','datetime-local']],cols:['subject','activity_type','client_id','project_id','next_action_at']}
+};
+const titles={overview:'Executive overview',...Object.fromEntries(Object.entries(config).map(([k,v])=>[k,v.title]))};
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showMessage(el,msg,error=false){el.textContent=msg;el.className=error?'msg error':'msg';}
+async function boot(){
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session){$('#loginView').style.display='block';return;}
+ currentUser=session.user;$('#userEmail').textContent=currentUser.email||'Signed in';
+ const {data:profile,error}=await supabase.from('profiles').select('full_name,role').eq('id',currentUser.id).maybeSingle();
+ if(error||!profile){await supabase.auth.signOut();$('#loginView').style.display='block';showMessage($('#loginMsg'),'Your profile is not provisioned yet. Ask the owner to activate your account.',true);return;}
+ if(!['owner','admin'].includes(profile.role)){await supabase.auth.signOut();$('#loginView').style.display='block';showMessage($('#loginMsg'),'Your account is signed in but does not have administrator permissions.',true);return;}
+ currentProfile=profile;$('#app').style.display='grid';await renderPage();
+}
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('#email').value.trim();const b=e.submitter;b.disabled=true;showMessage($('#loginMsg'),'Sending secure sign-in link…');const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:window.location.href}});b.disabled=false;showMessage($('#loginMsg'),error?error.message:'Check your inbox for the sign-in link. It can only be used once.',!!error);});
+$('#logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.reload();});
+$('#nav').addEventListener('click',async e=>{const b=e.target.closest('button[data-page]');if(!b)return;activePage=b.dataset.page;$('#nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));await renderPage();});
+async function getRows(table){const {data,error}=await supabase.from(table).select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data||[];}
+async function renderPage(){
+ $('#pageTitle').textContent=titles[activePage]||'Overview';
+ try{
+ if(activePage==='overview'){await renderOverview();return;}
+ const c=config[activePage];rows=await getRows(c.table);
+ const headers=c.cols.map(k=>'<th>'+esc(k.replaceAll('_',' '))+'</th>').join('');
+ const body=rows.map(r=>'<tr>'+c.cols.map(k=>'<td>'+cellValue(c.table,k,r[k])+'</td>').join('')+'<td><div class="actions"><button class="secondary edit" data-id="'+r.id+'">Edit</button><button class="danger del" data-id="'+r.id+'">Delete</button></div></td></tr>').join('');
+ page.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>'+esc(c.title)+'</h1><p class="sub">Manage your company '+esc(c.title.toLowerCase())+'.</p></div><button class="primary" id="add">＋ Add '+esc(c.title.replace(/s$/,''))+'</button></div><section class="panel"><div class="panel-head"><div><h2>All '+esc(c.title.toLowerCase())+'</h2><p>Showing up to 100 most recent records</p></div><button class="secondary" id="refresh">Refresh</button></div><div class="table-wrap"><table><thead><tr>'+headers+'<th>Actions</th></tr></thead><tbody>'+body+'</tbody></table>'+(rows.length?'':'<div class="empty">No records yet. Add your first record to get started.</div>')+'</div></section>';
+ $('#add').onclick=()=>openForm(c);$('#refresh').onclick=renderPage;
+ page.querySelectorAll('.edit').forEach(b=>b.onclick=()=>openForm(c,rows.find(r=>r.id===b.dataset.id)));
+ page.querySelectorAll('.del').forEach(b=>b.onclick=()=>deleteRecord(c,b.dataset.id));
+ }catch(err){page.innerHTML='<div class="panel empty">Could not load this section: '+esc(err.message)+'</div>';}
+}
+function cellValue(table,k,v){
+ if(v==null||v==='')return '<span class="muted">—</span>';
+ if(k==='status')return '<span class="pill">'+esc(v.replaceAll('_',' '))+'</span>';
+ if(k==='amount'||k==='budget')return '$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(k==='client_id')return esc(v.slice(0,8)+'…');
+ if(k==='project_id')return esc(v.slice(0,8)+'…');
+ return esc(v);
+}
+async function renderOverview(){
+ const [clients,projects,invoices,expenses,contractors]=await Promise.all(['clients','projects','invoices','expenses','contractors'].map(getRows));
+ const paid=invoices.filter(x=>x.status==='paid').reduce((a,x)=>a+Number(x.amount),0);
+ const outstanding=invoices.filter(x=>['sent','overdue'].includes(x.status)).reduce((a,x)=>a+Number(x.amount),0);
+ const spend=expenses.reduce((a,x)=>a+Number(x.amount),0);
+ page.innerHTML='<div><h1>Good to see you.</h1><p class="sub">Here is the current snapshot of your consulting business.</p></div><div class="stats"><div class="stat"><span>Total clients</span><b>'+clients.length+'</b></div><div class="stat"><span>Active projects</span><b>'+projects.filter(x=>x.status==='active').length+'</b></div><div class="stat"><span>Paid invoices</span><b>$'+paid.toLocaleString('en-US',{maximumFractionDigits:0})+'</b></div><div class="stat"><span>Outstanding invoices</span><b>$'+outstanding.toLocaleString('en-US',{maximumFractionDigits:0})+'</b></div></div><div class="stats"><div class="stat"><span>Contractors / applicants</span><b>'+contractors.length+'</b></div><div class="stat"><span>Recorded expenses</span><b>$'+spend.toLocaleString('en-US',{maximumFractionDigits:0})+'</b></div><div class="stat"><span>Projects in progress</span><b>'+projects.filter(x=>x.status==='active'||x.status==='planning').length+'</b></div><div class="stat"><span>Open leads</span><b>'+clients.filter(x=>x.status==='lead'||x.status==='prospect').length+'</b></div></div><section class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Keep your business records up to date.</p></div></div><div style="padding:18px;display:flex;gap:10px;flex-wrap:wrap">'+Object.entries(config).map(([k,v])=>'<button class="secondary quick" data-page="'+k+'">Manage '+esc(v.title)+'</button>').join('')+'</div></section><p class="hint">Financial figures reflect records entered here; they are not connected to your bank or payment processor.</p>';
+ page.querySelectorAll('.quick').forEach(b=>b.onclick=()=>{activePage=b.dataset.page;$('#nav').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.page===activePage));renderPage();});
+}
+async function choices(kind){
+ if(kind==='client'){const {data,error}=await supabase.from('clients').select('id,name').order('name');if(error)throw error;return data||[];}
+ const {data,error}=await supabase.from('projects').select('id,name').order('name');if(error)throw error;return data||[];
+}
+async function openForm(c,row=null){
+ editing=row;$('#modalTitle').textContent=(row?'Edit ':'Add ')+c.title.replace(/s$/,'');const form=$('#recordForm');form.innerHTML='';
+ for(const [key,label,type,extra] of c.fields){
+  const wrap=document.createElement('div');wrap.className='field'+(['notes','description','details','cv_storage_path'].includes(key)?' wide':'');
+  const lab=document.createElement('label');lab.textContent=label;lab.htmlFor='f_'+key;wrap.append(lab);
+  let el;
+  if(type==='select'||type==='client'||type==='project'){
+   el=document.createElement('select');const opts=type==='select'?extra:await choices(type);el.innerHTML='<option value="">Select…</option>'+opts.map(o=>'<option value="'+esc(type==='select'?o:o.id)+'">'+esc(type==='select'?o.replaceAll('_',' '):o.name)+'</option>').join('');
+  }else if(type==='textarea'){el=document.createElement('textarea');}
+  else {el=document.createElement('input');el.type=type==='file'?'file':type==='datetime-local'?'datetime-local':type;if(type==='file')el.accept='.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';}
+  el.id='f_'+key;el.name=key;if(extra===true)el.required=true;
+  if(type!=='file'&&row&&row[key]!=null)el.value=type==='datetime-local'?String(row[key]).slice(0,16):row[key];
+  if(type==='file'&&row?.cv_storage_path){const note=document.createElement('div');note.className='hint';note.textContent='Current CV file is stored privately.';wrap.append(note);}
+  wrap.append(el);form.append(wrap);
+ }
+ const actions=document.createElement('div');actions.className='wide actions';actions.style.justifyContent='flex-end';actions.innerHTML='<button type="button" class="secondary" id="cancel">Cancel</button><button type="submit" class="primary">Save record</button>';form.append(actions);
+ $('#cancel').onclick=closeForm;$('#overlay').classList.add('show');
+ form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('[type=submit]');submit.disabled=true;try{
+  const obj={};for(const [key,label,type] of c.fields){if(type==='file')continue;let v=form.elements[key].value;obj[key]=v===''?null:v;if(type==='number'&&v!=='')obj[key]=Number(v);}
+  if(c.table==='invoices'&&!obj.currency)obj.currency='USD';if(c.table==='expenses'&&!obj.currency)obj.currency='USD';
+  if(c.table==='contractors'){const f=form.elements.cv_storage_path.files[0];if(f){if(f.size>10*1024*1024)throw new Error('CV must be 10 MB or smaller.');const ext=f.name.split('.').pop().toLowerCase();if(!['pdf','doc','docx'].includes(ext))throw new Error('Upload a PDF, DOC or DOCX file.');const path='contractors/'+crypto.randomUUID()+'/'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await supabase.storage.from('private-business-files').upload(path,f,{upsert:false});if(error)throw error;obj.cv_storage_path=path;}}
+  if(row){const {error}=await supabase.from(c.table).update(obj).eq('id',row.id);if(error)throw error;}else{const {error}=await supabase.from(c.table).insert(obj);if(error)throw error;}
+  closeForm();await renderPage();
+ }catch(err){alert('Could not save: '+err.message);}finally{submit.disabled=false;}};
+}
+function closeForm(){$('#overlay').classList.remove('show');}
+$('#closeModal').onclick=closeForm;$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeForm();});
+async function deleteRecord(c,id){if(!confirm('Delete this record? This cannot be undone.'))return;const {error}=await supabase.from(c.table).delete().eq('id',id);if(error)alert(error.message);else renderPage();}
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){location.reload();}else if(session&&$('#app').style.display==='none'){boot();}});
+boot();
+</script></body></html>
