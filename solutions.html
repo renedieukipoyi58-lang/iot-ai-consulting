@@ -54,6 +54,33 @@
 @media(max-width:650px){.simulator-section{padding:48px 0}.product-tabs{grid-template-columns:repeat(2,1fr);padding:12px}.simulator-content{grid-template-columns:1fr;padding:12px}.sim-stage{padding:15px;min-height:unset}.simulator-toolbar{align-items:flex-start}.sim-controls{width:100%}.sim-controls button{flex:1}.sim-controls label{width:100%}.sim-controls select{width:calc(100% - 60px)}}
 @media(prefers-reduced-motion:reduce){.workflow-step,.sim-progress span{transition:none!important}}
 
+
+/* Click-to-play motion across every industry dashboard and product card */
+.pcard{cursor:pointer;position:relative;transition:transform .55s ease,border-color .55s ease,box-shadow .55s ease}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-5px);border-color:#168568;box-shadow:0 12px 28px rgba(7,27,36,.12);outline:none}
+.pcard:focus-visible{outline:3px solid #56e0b5;outline-offset:3px}
+.pcard:after{content:"Open interactive simulation →";display:block;margin-top:13px;color:#168568;font-size:11px;font-weight:800}
+.sim-body.dashboard-playing .metric{animation:dashboard-rise .75s both}
+.sim-body.dashboard-playing .metric:nth-child(2){animation-delay:.12s}
+.sim-body.dashboard-playing .metric:nth-child(3){animation-delay:.24s}
+.sim-body.dashboard-playing .metric:nth-child(4){animation-delay:.36s}
+.sim-body.dashboard-playing .bar{transform-origin:bottom;animation:bar-grow 1.25s cubic-bezier(.2,.7,.2,1) both}
+.sim-body.dashboard-playing .barcol:nth-child(2) .bar{animation-delay:.08s}
+.sim-body.dashboard-playing .barcol:nth-child(3) .bar{animation-delay:.16s}
+.sim-body.dashboard-playing .barcol:nth-child(4) .bar{animation-delay:.24s}
+.sim-body.dashboard-playing .barcol:nth-child(5) .bar{animation-delay:.32s}
+.sim-body.dashboard-playing .barcol:nth-child(6) .bar{animation-delay:.40s}
+.sim-body.dashboard-playing .barcol:nth-child(7) .bar{animation-delay:.48s}
+.sim-body.dashboard-playing .alert{animation:dashboard-fade .7s both}
+.sim-body.dashboard-playing .alert:nth-child(2){animation-delay:.18s}
+.sim-body.dashboard-playing .alert:nth-child(3){animation-delay:.36s}
+.donut{transition:transform 1.1s ease,filter 1.1s ease}
+.sim-body.dashboard-playing .donut{transform:rotate(360deg);filter:drop-shadow(0 4px 8px rgba(22,133,104,.18))}
+@keyframes dashboard-rise{from{opacity:.15;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bar-grow{from{transform:scaleY(.08);opacity:.35}to{transform:scaleY(1);opacity:1}}
+@keyframes dashboard-fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.pcard,.donut{transition:none!important}.sim-body.dashboard-playing .metric,.sim-body.dashboard-playing .bar,.sim-body.dashboard-playing .alert{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -115,6 +142,7 @@ admin:{tag:'Mid-sized organizations · Government & administration',title:'Admin
 let active='mining';
 const $=id=>document.getElementById(id);
 function render(){
+ const dashboard=document.querySelector('.sim-body');if(dashboard){dashboard.classList.remove('dashboard-playing');void dashboard.offsetWidth;dashboard.classList.add('dashboard-playing');}
  const s=sectors[active],days=Number($('period').value),factor=days===7?1:days===30?1.18:days===90?1.34:1;
  document.querySelectorAll('.seg').forEach(b=>b.classList.toggle('active',b.dataset.sector===active));
  $('sectorTag').textContent=s.tag;$('sectorTitle').textContent=s.title;$('sectorDesc').textContent=s.desc;$('dashTitle').textContent=s.dash;$('dashSub').textContent=s.sub;$('chartTitle').textContent=s.chart;$('mixTitle').textContent=s.mix;
@@ -149,6 +177,15 @@ function labRender(){
 }
 function labStop(){if(labTimer){clearInterval(labTimer);labTimer=null}}
 function labStart(){labStop();if(!labPlaying)return;labTimer=setInterval(()=>{labStep=(labStep+1)%labProducts[labProduct].steps.length;labRender()},Number(document.getElementById('labSpeed').value))}
+/* Make each portfolio card a direct launch point for its matching animated product demo. */
+document.querySelectorAll('.pcard').forEach((card,i)=>{
+ const names=['AssetPulse','SafeSite 360','FlowCommand','DocuMind AI','EnergySight','InsightWorks'];
+ card.setAttribute('role','button');card.setAttribute('tabindex','0');
+ card.setAttribute('aria-label','Open '+names[i]+' interactive simulation');
+ const openDemo=()=>{labProduct=i;labStep=0;labPlaying=true;labRender();labStart();document.getElementById('product-lab').scrollIntoView({behavior:'smooth',block:'start'});};
+ card.addEventListener('click',openDemo);
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDemo();}});
+});
 document.getElementById('productTabs').addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(!b)return;labProduct=Number(b.dataset.product);labStep=0;labRender();labStart()});
 document.getElementById('labPlay').addEventListener('click',()=>{labPlaying=!labPlaying;labRender();labStart()});
 document.getElementById('labNext').addEventListener('click',()=>{labStep=(labStep+1)%labProducts[labProduct].steps.length;labRender();if(labPlaying)labStart()});
