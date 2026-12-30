@@ -300,3 +300,9 @@ A single synthetic client was used: **Bluegrass Industrial Test LLC** (contact: 
 - Refresh persistence and negative authorization tests remain outstanding.
 - Other modules (Projects, Contractors/CV, Invoices, Expenses and Follow-ups) have not yet been interactively tested.
 - Do not treat this partial test as full admin portal sign-off or production readiness.
+
+
+### Projects module — initial synthetic test (2026-12-30)
+- **Create: PASS (user-reported).** User confirmed the synthetic project **Bluegrass Industrial Monitoring Pilot** saved successfully.
+- Project open/read, update, delete, relationship behavior and refresh persistence remain untested.
+- No real client or operational data was used. The previously created synthetic client had already been deleted, so no client relationship is claimed.
