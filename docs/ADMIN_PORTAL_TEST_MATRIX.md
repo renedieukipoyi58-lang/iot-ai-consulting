@@ -282,3 +282,9 @@ The synthetic follow-up is retained temporarily for further tests; remove it aft
 | REL-INVOICE-CLIENT-01 | Open `PERSIST-2026-001` and verify client is visible/selectable | **PASS (user-reported)** | User confirmed `Persistence Test LLC` can be seen/selected in the invoice. |
 
 These are UI-level checks using synthetic records; database integrity and broader relationship workflows remain to be tested.
+
+
+### Relationship test results — 2026-12-30
+- Invoice → Client (`PERSIST-2026-001` → `Persistence Test LLC`): PASS (user-confirmed).
+- Invoice → Project (`PERSIST-2026-001` → `Persistence Test Project`): PASS (user-confirmed).
+- Project → Invoice reverse visibility: pending user confirmation.
