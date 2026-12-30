@@ -249,3 +249,11 @@ The synthetic project is retained temporarily for further tests; remove it after
 | PERSIST-AUTH-CONTRACTOR-01 | Sign out, sign in again, reopen Contractors | **PASS (user-reported)** | User confirmed Persistence Test Applicant remained visible after signing back in. CV access, cross-browser access, and unauthorized-role denial are not tested. |
 
 The synthetic contractor is retained temporarily for further tests; remove it after testing. No real applicant data was used.
+
+
+## Invoice sign-out/sign-in persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-AUTH-INVOICE-01 | Sign out, sign in again, reopen Invoices | **PASS (user-reported)** | User confirmed PERSIST-2026-001 remained visible after signing back in. This does not test payment processing, cross-browser access, or linked-record behavior. |
+
+The synthetic invoice is retained temporarily for further tests; remove it after testing. No real financial data was used.
