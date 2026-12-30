@@ -277,3 +277,26 @@ Applied and verified:
 - Auth leaked-password protection remains an outstanding dashboard/plan-dependent setting. Current Supabase security issue still reports it disabled.
 - Deployment run 52780434726 succeeded and includes the contractor CV portal changes. The latest documentation-triggered workflow run 52782181553 was still in progress at last check; the earlier successful deployment remains the verified publication of the CV code.
 - Browser login and end-to-end tests cannot be completed without the user opening the email magic link and interacting with the portal. Their status remains pending, not passed.
+
+
+## Interactive admin test results — 2026-12-30
+
+### Authentication and navigation
+- User opened the published admin portal and reached the authenticated dashboard after resolving the sign-in redirect issue.
+- User confirmed the dashboard navigation is visible, including Overview, Clients, Projects, Contractors, Invoices, Expenses and Follow-ups.
+- The user reported the Clients form opened successfully.
+
+### Clients CRUD — synthetic test
+A single synthetic client was used: **Bluegrass Industrial Test LLC** (contact: Jordan Smith; example.com email). No real client data was used.
+
+- **Create: PASS (user-reported).** User confirmed the client record saved successfully.
+- **Read/open: PASS (user-reported).** User returned to the Clients list, located the saved record and opened it for editing.
+- **Update: PASS (user-reported).** User changed the Notes field to the test-update text and confirmed the save succeeded.
+- **Delete: PASS (user-reported).** User confirmed the synthetic client disappeared from the Clients list after deletion.
+
+### Scope and remaining verification
+- These are user-reported interactive results; no independent browser automation or database read-back was performed by the assistant.
+- Client create, open/read, update and delete passed for this one synthetic record in the current session.
+- Refresh persistence and negative authorization tests remain outstanding.
+- Other modules (Projects, Contractors/CV, Invoices, Expenses and Follow-ups) have not yet been interactively tested.
+- Do not treat this partial test as full admin portal sign-off or production readiness.
