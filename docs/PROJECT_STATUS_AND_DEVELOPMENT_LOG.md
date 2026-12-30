@@ -539,3 +539,7 @@ During interactive testing, the user reported that client and project names in t
 - User-confirmed reverse relationship: `Persistence Test LLC` displays related activity/follow-up `Persistence Test Follow-up`. Client ↔ Follow-up relationship is verified in both directions.
 
 - User-confirmed reverse relationship: `Persistence Test Project` displays related activity/follow-up `Persistence Test Follow-up`. Project ↔ Follow-up relationship is verified in both directions.
+
+
+### Final contractor persistence reconfirmation — 2026-12-30
+- User reconfirmed `Persistence Test Applicant` remains visible in Contractors after signing out and back in. This corroborates the earlier contractor sign-out/sign-in persistence PASS.
