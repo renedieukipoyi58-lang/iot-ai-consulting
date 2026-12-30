@@ -440,3 +440,9 @@ During interactive testing, the user reported that client and project names in t
 - Code commit: `1c0d5991c2ecf3f5e75f764255f47e24c2f660c1`.
 - User confirmed the follow-up subject is now clickable and opens the detail view after deployment (FUP-02 PASS, user-reported). User confirmed editing and saving the updated Details text succeeded (FUP-03 PASS, user-reported), and confirmed deletion of the synthetic follow-up succeeded (FUP-04 PASS, user-reported). All four follow-up CRUD/detail checks passed by user report. Synthetic test record deleted; no real customer data used. Refresh persistence and relationship behavior remain unverified.
 - Synthetic test record is retained temporarily for the remaining tests; do not use real customer data.
+
+
+### Client refresh-persistence browser test — 2026-12-30
+- **Client refresh persistence: PASS (user-reported).** User created the synthetic client **Persistence Test LLC** (contact Jordan Smith, `jordan.smith@example.com`), refreshed the published admin dashboard, reopened Clients, and confirmed the record remained visible.
+- This verifies that this synthetic client record survives a page refresh in the tested browser session. It does not yet verify persistence after sign-out/sign-in, across another browser/device, or persistence for the other modules.
+- The synthetic client remains in the database temporarily for continued persistence testing; delete only this test record after the relevant checks are complete. No real customer data was used.
