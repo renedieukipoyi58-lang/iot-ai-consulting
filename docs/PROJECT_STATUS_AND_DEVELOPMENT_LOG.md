@@ -552,3 +552,5 @@ During interactive testing, the user reported that client and project names in t
 - User confirmed deletion of temporary client `Persistence Test LLC` from the Clients module. Remaining temporary records: `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`.
 
 - User confirmed deletion of temporary project `Persistence Test Project` from the Projects module. Remaining temporary records: `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`.
+
+- User confirmed deletion of temporary invoice `PERSIST-2026-001` from the Invoices module. Remaining temporary records: `Persistence Test Expense` and `Persistence Test Follow-up`.
