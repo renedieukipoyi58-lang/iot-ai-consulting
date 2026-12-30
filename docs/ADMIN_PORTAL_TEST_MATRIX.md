@@ -296,3 +296,5 @@ These are UI-level checks using synthetic records; database integrity and broade
 - Follow-up → Client (`Persistence Test Follow-up` → `Persistence Test LLC`): PASS (user-confirmed).
 - Follow-up → Project (`Persistence Test Follow-up` → `Persistence Test Project`): PASS (user-confirmed).
 - Reverse visibility from client/project details: pending.
+
+- Client → Project (`Persistence Test LLC` → `Persistence Test Project`): PASS (user-confirmed). Client ↔ Project relationship confirmed bidirectionally.
