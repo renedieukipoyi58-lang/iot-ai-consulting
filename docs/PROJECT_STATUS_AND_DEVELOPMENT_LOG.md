@@ -234,3 +234,35 @@ Only the seven table-level grants to `anon` were changed. Default privileges for
 2. Perform authenticated browser tests using a synthetic contractor record and a dummy document; remove test data afterward.
 3. Resolve the role permission matrix and verify role-specific database policies before inviting additional staff.
 4. Continue with auth configuration checks, relationship display improvements, form validation and the Phase 1 test matrix.
+
+
+## Authenticated privilege minimization and deployment confirmation — 2026-12-30
+
+### Additional database hardening
+A privilege inventory found that the `authenticated` role had table-level `TRUNCATE`, `REFERENCES`, and `TRIGGER` grants across the seven business tables. RLS does not provide row-level protection for operations such as TRUNCATE, so these grants were not appropriate for the browser admin application.
+
+Applied and verified:
+- Revoked `TRUNCATE`, `REFERENCES`, and `TRIGGER` from `authenticated` on profiles, clients, projects, contractors, invoices, expenses, and activities.
+- Further restricted `profiles` to authenticated SELECT only; client-side profile INSERT, UPDATE, and DELETE are not part of the current portal workflow. The existing private SECURITY DEFINER auth trigger remains responsible for creating a default member profile.
+- Re-queried `information_schema.role_table_grants`: authenticated retains SELECT, INSERT, UPDATE and DELETE on business record tables, while profiles has SELECT only. The `anon` role has no direct table grants on the seven tables.
+- Existing RLS policies remain the authorization gate for business-table DML. No rows or business records were changed.
+
+### Deployment confirmation
+- GitHub Pages workflow run `52780434726` completed successfully for documentation commit `d222f94c691436663a7a1c03e861587d84f6106f`.
+- That commit was created after the contractor CV code commit and deploys the current repository contents, including the CV lifecycle changes in `admin.html`.
+- A prior workflow run failed during GitHub Pages artifact retrieval even though the artifact upload step succeeded. The later successful run is the deployment confirmation; the cancelled earlier run is not treated as a deployment failure.
+
+### Role permissions — current state and decision
+- Current application and database authorization treat `owner` and `admin` as equivalent for business-table access.
+- The portal currently has no separate staff-management interface. A safer role split requires a business-approved matrix (for example, whether administrators may view financial records, delete records, or manage contractors) and matching RLS/storage policies.
+- No role was silently downgraded and no policy was loosened. Role separation remains a design decision before inviting staff.
+
+### Remaining security warning
+- Supabase Security Issues continues to report `auth_leaked_password_protection` as a warning.
+- Supabase documentation says the HaveIBeenPwned leaked-password check is available on Pro plan and above. The project plan entitlement has not been confirmed through the available project tools, and no Auth setting was changed.
+- Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection.
+
+### Test boundary
+- Successful GitHub Pages deployment confirms publication, not interactive behavior.
+- Login, OTP redirect, role denial, CRUD, signed CV download, replacement, and cleanup still require browser-based verification with synthetic records and a dummy CV.
+- No test records, CVs, or customer information were created or modified in this step.
