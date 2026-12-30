@@ -382,3 +382,5 @@ During interactive testing, the user reported that client and project names in t
 - **CV-03 upload/save: PASS (user-reported).** User replaced the dummy CV on the synthetic Alex Morgan contractor record with a second harmless dummy PDF and confirmed the save succeeded.
 - This confirms the replacement form and save flow reported success in the user's browser. The new stored object path, old-object deletion, and any cleanup warning have not been independently inspected; storage cleanup therefore remains unverified.
 - Keep the synthetic contractor until deletion/cleanup testing is complete. Do not use real applicant data or CVs for these tests.
+
+- **Replacement feedback: PASS (user-reported).** User confirmed no warning or error appeared after saving the replacement CV. This is useful UI feedback, but does not independently prove that the previous storage object was deleted; cleanup remains unverified.
