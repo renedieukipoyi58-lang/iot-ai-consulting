@@ -137,3 +137,9 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 - **INV-03 Update: PASS (user-reported).** User changed the invoice description to `Updated synthetic invoice — edit functionality verification.` and confirmed the save succeeded.
 - **INV-04 Delete: Pending.** Next, delete only the synthetic test invoice and confirm it disappears from the list.
 - Refresh persistence and client/project relationship behavior remain unverified.
+
+
+### Invoice deletion browser test update — 2026-12-30
+- **INV-04 Delete: PASS (user-reported).** User confirmed the synthetic invoice `TEST-2026-001` was deleted successfully.
+- INV-01 create, INV-02 detail/read, INV-03 update and INV-04 delete are now all user-confirmed for the synthetic invoice workflow.
+- Refresh persistence and client/project relationship behavior remain unverified. No real financial records were used.
