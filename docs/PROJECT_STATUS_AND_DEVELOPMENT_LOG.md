@@ -464,3 +464,9 @@ During interactive testing, the user reported that client and project names in t
 - **Invoice refresh persistence: PASS (user-reported).** User created the synthetic draft invoice **PERSIST-2026-001** (amount $150.00; issue date 2026-12-30; due date 2027-01-30) and confirmed it remained visible in Invoices after refreshing the published admin dashboard.
 - This verifies that this synthetic invoice record survives a page refresh in the tested browser session. It does not verify sign-out/sign-in persistence, cross-browser persistence, or linked client/project behavior.
 - The synthetic invoice remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real financial data was used.
+
+
+### Expense refresh-persistence browser test — 2026-12-30
+- **Expense refresh persistence: PASS (user-reported).** User created the synthetic expense **Persistence Test Expense** (vendor Persistence Test Supplies LLC, amount $75.00, category Equipment, date 2026-12-30) and confirmed it remained visible in Expenses after refreshing the published admin dashboard.
+- This verifies that this synthetic expense record survives a page refresh in the tested browser session. It does not verify sign-out/sign-in persistence, cross-browser persistence, or linked-record behavior.
+- The synthetic expense remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real expense data was used.
