@@ -306,3 +306,21 @@ A single synthetic client was used: **Bluegrass Industrial Test LLC** (contact: 
 - **Create: PASS (user-reported).** User confirmed the synthetic project **Bluegrass Industrial Monitoring Pilot** saved successfully.
 - Project open/read, update, delete, relationship behavior and refresh persistence remain untested.
 - No real client or operational data was used. The previously created synthetic client had already been deleted, so no client relationship is claimed.
+
+
+## Client and project detail-view improvement — 2026-12-30
+
+### User-reported usability gap
+During interactive testing, the user reported that client and project names in their respective lists were not clickable, preventing direct inspection of record details. This is a genuine workflow gap; the earlier client read/open test refers to opening the record through the available edit action, not a dedicated read-only detail view.
+
+### Code change
+- Updated `admin.html` so client and project names are rendered as accessible, visually identifiable links.
+- Selecting a name opens a detail view in the existing modal, showing the fields configured for that record.
+- Project detail view resolves the related client name where available instead of showing only the raw client ID.
+- Detail view provides explicit Close, Edit record and Delete actions.
+- The existing Edit and Delete controls in the table remain available.
+
+### Verification boundary
+- GitHub accepted the code update in commit `a7424db03f33101e63f47276493f654c4967d9ba`.
+- Browser behavior and GitHub Pages deployment have not yet been verified. The feature must be tested on the published site after the Pages workflow succeeds.
+- Do not mark client/project detail-view testing as passed until the user confirms the names open the correct details and the actions work.
