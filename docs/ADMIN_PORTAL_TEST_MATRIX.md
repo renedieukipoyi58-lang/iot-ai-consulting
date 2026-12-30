@@ -174,6 +174,6 @@ The EXP-02 code correction adds expense vendor names to the shared detail-link c
 | Test ID | Test | Result | Evidence / notes |
 |---|---|---|---|
 | FUP-01 | Create synthetic follow-up | PASS (user-reported) | User confirmed save successful. |
-| FUP-02 | Open follow-up details by clicking subject | FAIL initially (user-reported); fix committed, retest pending | `admin.html` now renders `activities.subject` as a clickable detail link. Commit `1c0d5991c2ecf3f5e75f764255f47e24c2f660c1`. |
+| FUP-02 | Open follow-up details by clicking subject | PASS (user-reported) | User confirmed subject is now clickable and detail view opens after deployment. Fix commit `1c0d5991c2ecf3f5e75f764255f47e24c2f660c1`. |
 | FUP-03 | Edit follow-up | PENDING | Awaiting detail-view retest and edit verification. |
 | FUP-04 | Delete synthetic follow-up | PENDING | Test only after edit verification. |
