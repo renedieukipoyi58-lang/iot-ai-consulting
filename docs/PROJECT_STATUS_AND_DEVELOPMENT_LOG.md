@@ -524,3 +524,5 @@ During interactive testing, the user reported that client and project names in t
 - User-confirmed: `PERSIST-2026-001` displays/links to `Persistence Test LLC` as its client.
 - User-confirmed: `PERSIST-2026-001` displays/links to `Persistence Test Project` as its project.
 - Reverse project-to-invoice relationship visibility remains under test; no claim yet that the invoice appears from the project detail view.
+
+- User-confirmed reverse relationship: `Persistence Test Project` shows related invoice `PERSIST-2026-001`. Project ↔ Invoice relationship verified in both directions.
