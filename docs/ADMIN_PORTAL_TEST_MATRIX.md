@@ -304,3 +304,5 @@ These are UI-level checks using synthetic records; database integrity and broade
 - Client → Follow-up (`Persistence Test LLC` → `Persistence Test Follow-up`): PASS (user-confirmed). Client ↔ Follow-up relationship confirmed bidirectionally.
 
 - Project → Follow-up (`Persistence Test Project` → `Persistence Test Follow-up`): PASS (user-confirmed). Project ↔ Follow-up relationship confirmed bidirectionally.
+
+- Contractor persistence reconfirmed: `Persistence Test Applicant` remains visible after sign-out/sign-in (user-confirmed).
