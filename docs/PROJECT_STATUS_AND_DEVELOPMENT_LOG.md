@@ -452,3 +452,9 @@ During interactive testing, the user reported that client and project names in t
 - **Project refresh persistence: PASS (user-reported).** User created the synthetic project **Persistence Test Project** (Industrial / Manufacturing, Planning) and confirmed it remained visible in Projects after refreshing the published admin dashboard.
 - This verifies that this synthetic project record survives a page refresh in the tested browser session. It does not yet verify persistence after sign-out/sign-in, across another browser/device, or project relationship behavior.
 - The synthetic project remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real project data was used.
+
+
+### Contractor refresh-persistence browser test — 2026-12-30
+- **Contractor refresh persistence: PASS (user-reported).** User created the synthetic contractor **Persistence Test Applicant** (email `persistence.test@example.com`, specialty Industrial IoT Technician, status Applicant) and confirmed it remained visible in Contractors after refreshing the published admin dashboard.
+- This verifies that this synthetic contractor record survives a page refresh in the tested browser session. It does not verify CV attachment behavior, sign-out/sign-in persistence, cross-browser persistence, or storage-object lifecycle.
+- The synthetic contractor remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real applicant data was used.
