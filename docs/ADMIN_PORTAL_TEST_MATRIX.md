@@ -314,3 +314,6 @@ These are UI-level checks using synthetic records; database integrity and broade
 
 - `Persistence Test LLC` — deleted successfully (user-confirmed).
 - Remaining cleanup: `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, `Persistence Test Follow-up`.
+
+- `Persistence Test Project` — deleted successfully (user-confirmed).
+- Remaining cleanup: `PERSIST-2026-001`, `Persistence Test Expense`, `Persistence Test Follow-up`.
