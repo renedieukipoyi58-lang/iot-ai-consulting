@@ -548,3 +548,5 @@ During interactive testing, the user reported that client and project names in t
 ### Synthetic QA data cleanup — 2026-12-30
 - User confirmed deletion of temporary contractor `Persistence Test Applicant` from the Contractors module.
 - Remaining temporary persistence records to clean up: `Persistence Test LLC`, `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`.
+
+- User confirmed deletion of temporary client `Persistence Test LLC` from the Clients module. Remaining temporary records: `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`.
