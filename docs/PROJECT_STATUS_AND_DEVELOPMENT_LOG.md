@@ -343,3 +343,15 @@ During interactive testing, the user reported that client and project names in t
 - **Delete: PASS (user-reported).** User confirmed the synthetic project was deleted from the Projects module.
 - Project create, open/detail view, update and delete have now each been confirmed by the user for the synthetic project workflow.
 - Refresh persistence and relationship behavior remain unverified. The synthetic project has been removed; no real project data was used.
+
+
+### Contractors module — synthetic record creation — 2026-12-30
+- **Create: PASS (user-reported).** User confirmed a synthetic contractor record saved successfully:
+  - Alex Morgan
+  - alex.morgan@example.com
+  - 555-010-2020
+  - Specialty: Industrial IoT Technician
+  - Status: Applicant
+  - Notes identify it as synthetic test data.
+- No CV was attached during creation. CV upload/download/replacement and contractor edit/delete remain untested.
+- This record is synthetic and must be removed after the contractor workflow tests.
