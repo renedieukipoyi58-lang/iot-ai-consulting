@@ -425,3 +425,9 @@ During interactive testing, the user reported that client and project names in t
 - **EXP-03 Update: PASS (user-reported).** User edited the synthetic expense description to `Updated synthetic expense — edit functionality verification.` and confirmed the save succeeded.
 - **EXP-04 Delete: Pending.** Delete only this synthetic expense after the user confirms the record is the test entry, then verify it disappears.
 - Expense create, detail/read and update are now user-confirmed. Refresh persistence and storage/relationship behavior remain unverified. No real expense data was used.
+
+
+### Expenses deletion browser verification — 2026-12-30
+- **EXP-04 Delete: PASS (user-reported).** User confirmed the synthetic expense **Bluegrass Industrial Test Expense** (vendor: Bluegrass Industrial Test Supplies LLC) was deleted successfully and disappeared from the list.
+- Expense create, detail/read, update and delete are now all user-confirmed for this synthetic workflow. Refresh persistence and broader relationship behavior remain unverified.
+- The synthetic expense has been removed. No real expense records were used.
