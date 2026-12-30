@@ -488,3 +488,9 @@ During interactive testing, the user reported that client and project names in t
 - **Project authenticated-session persistence: PASS (user-reported).** Following sign-out and sign-in, the user confirmed the synthetic project **Persistence Test Project** remained visible in Projects.
 - This verifies visibility of this test record after a fresh authenticated session in the tested browser. It does not establish cross-browser/device persistence or complete authentication/security behavior.
 - The synthetic project remains temporarily for further testing; remove it after all planned persistence and relationship checks. No real project data was used.
+
+
+### Contractor sign-out/sign-in persistence browser test — 2026-12-30
+- **Contractor authenticated-session persistence: PASS (user-reported).** Following sign-out and sign-in, the user confirmed the synthetic contractor **Persistence Test Applicant** remained visible in Contractors.
+- This verifies visibility of this test record after a fresh authenticated session in the tested browser. It does not establish cross-browser/device persistence, CV file access, or complete authentication/security behavior.
+- The synthetic contractor remains temporarily for further testing; remove it after all planned persistence and relationship checks. No real applicant data was used.
