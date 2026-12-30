@@ -179,3 +179,27 @@ Reviewed current Supabase December 2026 changelog results. The Dec 2 Storage sig
 4. Add explicit role matrix and safe archive/delete behavior.
 5. Run interactive tests using controlled test accounts and synthetic records only; record each result and remove test records/files afterward.
 6. Re-run security advisors and verify every implemented change. Do not describe the portal as production-ready until these tests pass.
+
+
+## Anonymous table privilege hardening — 2026-12-30
+
+### Change applied
+- Applied Supabase migration `revoke_anon_business_table_access` to revoke all direct table privileges from the `anon` role on `profiles`, `clients`, `projects`, `contractors`, `invoices`, `expenses`, and `activities`.
+- Rationale: the public website's enquiry and contractor forms are not connected to these tables; the admin portal uses authenticated email OTP. No current anonymous workflow depends on direct access to these business tables.
+- The `authenticated` role's existing grants were not changed. Existing RLS policies remain in force. This does not grant additional permissions to authenticated users and does not replace RLS.
+
+### Verification
+A post-migration SQL check confirmed for all seven tables:
+- `anon_select = false`
+- `anon_insert = false`
+- `anon_update = false`
+- `anon_delete = false`
+- `authenticated_select = true`
+
+No business records were inserted, updated or deleted during this change. This verifies table privilege state; it is not a substitute for HTTP-level anonymous request tests or the full RLS test suite.
+
+### Remaining security item
+Supabase Security Issues still reports **Leaked Password Protection Disabled**. The connected project tools do not expose the Auth password-security toggle, so this setting was not changed. Enable it in Supabase Dashboard → Authentication → Settings (password security / leaked password protection), then rerun the security checks. Reference: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection.
+
+### Change boundary
+Only the seven table-level grants to `anon` were changed. Default privileges for future tables, authenticated grants, sequence grants, policies, Auth configuration and storage policies were not modified. These require separate review and migration decisions.
