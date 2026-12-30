@@ -332,3 +332,8 @@ During interactive testing, the user reported that client and project names in t
 - This verifies that the newly deployed name-to-detail navigation is functioning for the tested client and project views.
 - The detail-view Edit and Delete actions have not yet been exercised as part of this specific detail-view test. Project update/delete and refresh persistence remain pending.
 - The project is synthetic test data and should remain until the remaining project tests are complete, then be deleted and cleanup confirmed.
+
+
+### Projects update test — 2026-12-30
+- **Update: PASS (user-reported).** From the project detail view, the user selected Edit record, changed the description to `Updated synthetic project — edit functionality verification.`, and confirmed the save succeeded.
+- Project create and open/detail navigation have also been user-confirmed. Project delete, refresh persistence, and relationship behavior remain pending.
