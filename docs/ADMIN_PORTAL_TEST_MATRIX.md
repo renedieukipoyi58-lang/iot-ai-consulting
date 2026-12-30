@@ -290,3 +290,9 @@ These are UI-level checks using synthetic records; database integrity and broade
 - Project → Invoice reverse visibility: pending user confirmation.
 
 - Project → Invoice (`Persistence Test Project` → `PERSIST-2026-001`): PASS (user-confirmed). Invoice ↔ Project relationship is confirmed bidirectionally.
+
+
+### Follow-up relationship checks — 2026-12-30
+- Follow-up → Client (`Persistence Test Follow-up` → `Persistence Test LLC`): PASS (user-confirmed).
+- Follow-up → Project (`Persistence Test Follow-up` → `Persistence Test Project`): PASS (user-confirmed).
+- Reverse visibility from client/project details: pending.
