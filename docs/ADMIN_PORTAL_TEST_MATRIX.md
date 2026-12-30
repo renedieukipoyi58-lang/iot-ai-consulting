@@ -81,7 +81,7 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 | ID | Area | Procedure | Expected result | Status |
 |---|---|---|---|---|
 | CONT-01 | Create contractor | Add a synthetic contractor without a CV | Record saves and appears in Contractors list | **Passed — user confirmed save for Alex Morgan test record** |
-| CV-01 | Upload | Attach a harmless dummy PDF under 10 MB to synthetic contractor | Upload succeeds; object remains private; storage path is recorded | Pending |
+| CV-01 | Upload | Attach a harmless dummy PDF under 10 MB to synthetic contractor | Upload succeeds; object remains private; storage path is recorded | **Passed — user confirmed dummy PDF upload and save; storage privacy/path not independently inspected** |
 | CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
 | CV-03 | Replace | Upload a second dummy PDF to the same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
 | CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
