@@ -458,3 +458,9 @@ During interactive testing, the user reported that client and project names in t
 - **Contractor refresh persistence: PASS (user-reported).** User created the synthetic contractor **Persistence Test Applicant** (email `persistence.test@example.com`, specialty Industrial IoT Technician, status Applicant) and confirmed it remained visible in Contractors after refreshing the published admin dashboard.
 - This verifies that this synthetic contractor record survives a page refresh in the tested browser session. It does not verify CV attachment behavior, sign-out/sign-in persistence, cross-browser persistence, or storage-object lifecycle.
 - The synthetic contractor remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real applicant data was used.
+
+
+### Invoice refresh-persistence browser test — 2026-12-30
+- **Invoice refresh persistence: PASS (user-reported).** User created the synthetic draft invoice **PERSIST-2026-001** (amount $150.00; issue date 2026-12-30; due date 2027-01-30) and confirmed it remained visible in Invoices after refreshing the published admin dashboard.
+- This verifies that this synthetic invoice record survives a page refresh in the tested browser session. It does not verify sign-out/sign-in persistence, cross-browser persistence, or linked client/project behavior.
+- The synthetic invoice remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real financial data was used.
