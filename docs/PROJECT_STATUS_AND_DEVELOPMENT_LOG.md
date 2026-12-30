@@ -384,3 +384,9 @@ During interactive testing, the user reported that client and project names in t
 - Keep the synthetic contractor until deletion/cleanup testing is complete. Do not use real applicant data or CVs for these tests.
 
 - **Replacement feedback: PASS (user-reported).** User confirmed no warning or error appeared after saving the replacement CV. This is useful UI feedback, but does not independently prove that the previous storage object was deleted; cleanup remains unverified.
+
+
+### Contractor deletion browser test — 2026-12-30
+- **Contractor record deletion: PASS (user-reported).** User confirmed the synthetic Alex Morgan contractor record was deleted successfully.
+- **CV object cleanup: Pending verification.** The record deletion result does not independently confirm that the associated replacement CV object, or any prior CV object, was removed from the private Storage bucket. No claim of file cleanup is made.
+- The synthetic contractor record is now removed from the admin list. Remaining contractor security checks (unauthorized access denial) and storage-object cleanup verification are outstanding.
