@@ -6,45 +6,39 @@
 .trust{background:white;border-bottom:1px solid var(--line)}.trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:23px 0;color:#45616b;font-size:13px;font-weight:600}.trust span{color:#168568;margin-right:9px}section{padding:78px 0}.head{max-width:680px;margin-bottom:36px}.head h2{font-size:clamp(31px,4vw,45px);margin:14px 0}.head p{font-size:17px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:10px;padding:24px;min-height:245px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 15px 40px #0f303a12}.ico{width:44px;height:44px;border-radius:12px;background:#e7f7f1;color:#168568;display:grid;place-items:center;font-size:21px;margin-bottom:22px}.card h3{font-size:19px;margin:0 0 10px}.card p{color:var(--muted);font-size:14px}.learn{color:#13856a;font-size:13px;font-weight:700}.split{background:#eaf3f0}.splitgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.artbox{min-height:340px;background:linear-gradient(145deg,#09242e,#144650);border-radius:12px;padding:30px;display:flex;align-items:end;color:white;position:relative;overflow:hidden}.artbox:before{content:"";position:absolute;width:320px;height:320px;border:1px solid #8de9e144;border-radius:50%;top:-100px;right:-70px;box-shadow:0 0 0 40px #8de9e10b,0 0 0 80px #8de9e108}.artbox div{position:relative;max-width:330px}.artbox h3{font-size:27px}.artbox p{color:#c3d8db;font-size:14px}.checks{display:grid;gap:17px;margin-top:25px}.check{display:flex;gap:12px}.tick{width:23px;height:23px;background:#d7f5eb;color:#13856a;border-radius:50%;display:grid;place-items:center;flex:none}.check b{display:block;font-size:15px}.check small{color:var(--muted);font-size:13px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.step{border-top:2px solid #b9d7ce;padding-top:17px}.step strong{color:#15916f;font:800 12px Manrope;letter-spacing:1px}.step h3{font-size:20px;margin:12px 0 8px}.step p{font-size:14px;color:var(--muted)}.dark{background:var(--navy);color:white}.dark .head p{color:#b7cbd0}.industries{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.industry{border:1px solid #31505a;border-radius:8px;padding:18px;color:#dce9e9;font-size:14px;font-weight:600}.industry span{color:var(--mint);font-size:20px;margin-right:10px}.banner{background:linear-gradient(110deg,#0e3942,#0c2a34);color:white;padding:62px 0}.banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}.banner h2{font-size:clamp(28px,3.5vw,40px);margin:0 0 8px}.banner p{margin:0;color:#c1d5d8}.contactgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.contactgrid p{color:var(--muted)}.contactbox{background:white;border:1px solid var(--line);border-radius:10px;padding:27px}.contactbox h3{margin:0 0 8px;font-size:22px}.notice{margin-top:15px;padding:13px;background:#fff7e7;border-radius:6px;color:#805b17;font-size:13px}footer{background:#06171e;color:#b5c9cd;padding:45px 0 20px}.footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:30px}.footgrid h4{color:white;margin:0 0 12px}.footgrid a{display:block;font-size:13px;margin:7px 0}.footgrid p{font-size:13px;color:#9db3b8;max-width:340px}.copy{border-top:1px solid #23404a;padding-top:18px;font-size:12px;color:#78939a;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){.wrap{width:calc(100% - 34px)}.nav{height:70px}.menu{display:block}.links{display:none;position:absolute;top:70px;left:0;right:0;background:#071b24;padding:18px 22px 24px;flex-direction:column;align-items:stretch}.links.open{display:flex}.hero-grid{grid-template-columns:1fr;padding:65px 0 45px}.art{width:275px}.core{width:95px;height:95px;font-size:22px}.orb{width:60px;height:60px;font-size:9px}.orb b{font-size:17px}section{padding:60px 0}.trust .wrap{grid-template-columns:1fr;gap:10px}.cards{grid-template-columns:1fr}.splitgrid,.contactgrid{grid-template-columns:1fr;gap:28px}.artbox{min-height:250px}.industries{grid-template-columns:1fr 1fr}.banner .wrap{align-items:flex-start;flex-direction:column}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}@media(max-width:390px){.industries,.steps,.footgrid{grid-template-columns:1fr}.footgrid>div:first-child{grid-column:auto}}
 
-/* Slow-motion universe animation for the central IoT + AI system */
-.art{isolation:isolate;animation:universe-breathe 12s ease-in-out infinite}
-.art:before,.art:after{content:"";position:absolute;inset:8%;border:1px solid rgba(141,233,225,.22);border-radius:50%;pointer-events:none;z-index:0}
-.art:before{inset:3%;border-style:dashed;border-color:rgba(86,224,181,.32);animation:universe-spin 42s linear infinite}
-.art:after{inset:17%;border-color:rgba(141,233,225,.18);box-shadow:0 0 28px rgba(86,224,181,.08);animation:universe-spin-reverse 58s linear infinite}
-.core{position:relative;z-index:2;animation:core-pulse 6s ease-in-out infinite;box-shadow:0 0 30px rgba(86,224,181,.22),0 0 70px rgba(86,224,181,.12)}
-.orb{z-index:3;box-shadow:0 0 18px rgba(86,224,181,.08);animation:node-float 8s ease-in-out infinite}
-.o2{animation-delay:-2s}.o3{animation-delay:-4s}.o4{animation-delay:-6s}
-.orb b{animation:node-glow 5s ease-in-out infinite}
+/* Calm, realistic homepage universe: fixed framing, restrained motion, no camera zoom */
+.art{isolation:isolate;overflow:visible}
+.art:before,.art:after{content:"";position:absolute;inset:7%;border:1px solid rgba(141,233,225,.17);border-radius:50%;pointer-events:none;z-index:0}
+.art:before{inset:3%;border-style:dashed;border-color:rgba(86,224,181,.22);animation:universe-spin 100s linear infinite}
+.art:after{inset:17%;border-color:rgba(141,233,225,.13);box-shadow:0 0 18px rgba(86,224,181,.04);animation:universe-spin-reverse 140s linear infinite}
+.core{position:relative;z-index:2;animation:core-pulse 14s ease-in-out infinite;box-shadow:0 0 24px rgba(86,224,181,.18),0 0 48px rgba(86,224,181,.08)}
+.orb{z-index:3;box-shadow:0 0 12px rgba(86,224,181,.06);animation:node-float 18s ease-in-out infinite}
+.o2{animation-delay:-4.5s}.o3{animation-delay:-9s}.o4{animation-delay:-13.5s}
+.orb b{animation:node-glow 12s ease-in-out infinite}
 @keyframes universe-spin{to{transform:rotate(360deg)}}
 @keyframes universe-spin-reverse{to{transform:rotate(-360deg)}}
-@keyframes universe-breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
-@keyframes core-pulse{0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(86,224,181,.22),0 0 70px rgba(86,224,181,.12)}50%{transform:scale(1.045);box-shadow:0 0 42px rgba(86,224,181,.35),0 0 90px rgba(86,224,181,.2)}}
-@keyframes node-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@keyframes node-glow{0%,100%{text-shadow:0 0 0 rgba(156,234,221,0)}50%{text-shadow:0 0 12px rgba(156,234,221,.65)}}
-@media(prefers-reduced-motion:reduce){.art,.art:before,.art:after,.core,.orb,.orb b{animation:none!important}}
-
-
-/* Accessible, touch-friendly controls for the animated universe */
+@keyframes core-pulse{0%,100%{box-shadow:0 0 24px rgba(86,224,181,.18),0 0 48px rgba(86,224,181,.08)}50%{box-shadow:0 0 30px rgba(86,224,181,.24),0 0 58px rgba(86,224,181,.11)}}
+@keyframes node-float{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes node-glow{0%,100%{text-shadow:0 0 0 rgba(156,234,221,0)}50%{text-shadow:0 0 6px rgba(156,234,221,.32)}}
 .universe-wrap{width:100%;max-width:420px;margin:auto}
 .universe-hint{text-align:center;color:#a9d8d5;font-size:12px;letter-spacing:.04em;margin:0 0 14px}
 .art a{text-decoration:none}
-.art .core{display:grid;place-items:center;line-height:1.45;cursor:pointer;z-index:4;transition:transform .35s ease,filter .35s ease}
-.art .orb{min-width:88px;min-height:88px;width:88px;height:88px;padding:8px;cursor:pointer;z-index:5;transition:transform .4s ease,background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.art .core{display:grid;place-items:center;line-height:1.45;cursor:pointer;z-index:4;transition:filter .3s ease,outline-color .3s ease}
+.art .orb{min-width:88px;min-height:88px;width:88px;height:88px;padding:8px;cursor:pointer;z-index:5;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
 .art .orb span{display:block;line-height:1.35}
-.art .orb:hover,.art .orb:focus-visible{transform:scale(1.09);background:#17606a;border-color:#8de9e1;box-shadow:0 0 0 5px rgba(86,224,181,.13),0 0 28px rgba(86,224,181,.35);outline:none}
-.art .core:hover,.art .core:focus-visible{transform:scale(1.08);filter:brightness(1.12);outline:3px solid #fff;outline-offset:5px}
-.art a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.art .orb:hover,.art .orb:focus-visible{background:#15505a;border-color:#8de9e1;box-shadow:0 0 0 4px rgba(86,224,181,.10),0 0 20px rgba(86,224,181,.22);outline:none}
+.art .core:hover,.art .core:focus-visible{filter:brightness(1.06);outline:2px solid #fff;outline-offset:5px}
+.art a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .art .o1{top:1%;left:50%;transform:translateX(-50%)}
-.art .o1:hover,.art .o1:focus-visible{transform:translateX(-50%) scale(1.09)}
+.art .o1:hover,.art .o1:focus-visible{transform:translateX(-50%)}
 .art .o2{right:-2%;top:50%;transform:translateY(-50%)}
-.art .o2:hover,.art .o2:focus-visible{transform:translateY(-50%) scale(1.09)}
+.art .o2:hover,.art .o2:focus-visible{transform:translateY(-50%)}
 .art .o3{bottom:1%;left:50%;transform:translateX(-50%)}
-.art .o3:hover,.art .o3:focus-visible{transform:translateX(-50%) scale(1.09)}
+.art .o3:hover,.art .o3:focus-visible{transform:translateX(-50%)}
 .art .o4{left:-2%;top:50%;transform:translateY(-50%)}
-.art .o4:hover,.art .o4:focus-visible{transform:translateY(-50%) scale(1.09)}
+.art .o4:hover,.art .o4:focus-visible{transform:translateY(-50%)}
 @media(max-width:520px){.universe-wrap{max-width:340px}.art .orb{width:78px;height:78px;min-width:78px;min-height:78px;font-size:10px}.art .orb b{font-size:19px}.art .core{width:112px;height:112px;font-size:25px}}
-@media(prefers-reduced-motion:reduce){.art .core,.art .orb{transition:none!important}}
-
+@media(prefers-reduced-motion:reduce){.art:before,.art:after,.core,.orb,.orb b{animation:none!important}.art .core,.art .orb{transition:none!important}}
 </style></head><body>
 <div class="top"><div class="wrap"><span>Practical technology. Measurable business outcomes.</span><span>AI · IoT · Automation · Digital transformation</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><svg class="mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#10343d"/><path d="M50 10 84 30v40L50 90 16 70V30Z" fill="none" stroke="#8de9e1" stroke-width="4"/><path d="M50 50V10M50 50 84 70M50 50 16 70" stroke="#8de9e1" stroke-width="4"/><path d="m50 33 15 8.5v17L50 67l-15-8.5v-17Z" fill="#56e0b5"/></svg><span>IoT AI<small>CONSULTING</small></span></a><button class="menu" id="menu" aria-expanded="false">Menu ☰</button><nav class="links" id="links"><a href="#services">Services</a><a href="solutions.html">Industry solutions</a><a href="#approach">Our approach</a><a href="#industries">Industries</a><a href="#about">About</a><a href="admin.html">Admin portal</a><a class="cta" href="#contact">Talk to an advisor</a></nav></div></header>
