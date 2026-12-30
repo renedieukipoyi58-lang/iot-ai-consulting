@@ -531,3 +531,5 @@ During interactive testing, the user reported that client and project names in t
 ### Follow-up relationship testing — 2026-12-30
 - User confirmed `Persistence Test Follow-up` can be linked to `Persistence Test LLC` and `Persistence Test Project`.
 - This records the forward follow-up-to-client/project association check; reverse visibility from the client/project detail pages has not yet been verified.
+
+- User-confirmed reverse relationship: `Persistence Test LLC` displays related project `Persistence Test Project`. Client ↔ Project relationship is verified in both directions.
