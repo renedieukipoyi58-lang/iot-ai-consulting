@@ -446,3 +446,9 @@ During interactive testing, the user reported that client and project names in t
 - **Client refresh persistence: PASS (user-reported).** User created the synthetic client **Persistence Test LLC** (contact Jordan Smith, `jordan.smith@example.com`), refreshed the published admin dashboard, reopened Clients, and confirmed the record remained visible.
 - This verifies that this synthetic client record survives a page refresh in the tested browser session. It does not yet verify persistence after sign-out/sign-in, across another browser/device, or persistence for the other modules.
 - The synthetic client remains in the database temporarily for continued persistence testing; delete only this test record after the relevant checks are complete. No real customer data was used.
+
+
+### Project refresh-persistence browser test — 2026-12-30
+- **Project refresh persistence: PASS (user-reported).** User created the synthetic project **Persistence Test Project** (Industrial / Manufacturing, Planning) and confirmed it remained visible in Projects after refreshing the published admin dashboard.
+- This verifies that this synthetic project record survives a page refresh in the tested browser session. It does not yet verify persistence after sign-out/sign-in, across another browser/device, or project relationship behavior.
+- The synthetic project remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real project data was used.
