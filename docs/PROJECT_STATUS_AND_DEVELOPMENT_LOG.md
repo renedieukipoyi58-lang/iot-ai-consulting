@@ -203,3 +203,34 @@ Supabase Security Issues still reports **Leaked Password Protection Disabled**. 
 
 ### Change boundary
 Only the seven table-level grants to `anon` were changed. Default privileges for future tables, authenticated grants, sequence grants, policies, Auth configuration and storage policies were not modified. These require separate review and migration decisions.
+
+
+## Contractor CV lifecycle improvement — 2026-12-30
+
+### Code change
+- Updated `admin.html` to show a CV download action for contractor records with a stored CV.
+- CV downloads use Supabase Storage `createSignedUrl` with a 60-second expiry and download disposition; the bucket remains private.
+- The contractor edit form now offers a download action for the currently stored CV.
+- Replacing a CV uploads to a new unique object path first, updates the contractor row, then attempts to remove the old object. If the database write fails, the newly uploaded object is cleaned up where possible.
+- Deleting a contractor now checks that the database row was actually deleted before attempting to remove its CV object.
+- Update, insert and delete operations now request the changed row and report a no-row result instead of silently treating a zero-row mutation as success.
+- Storage cleanup failures are surfaced to the operator so they can be investigated; the application does not falsely claim the file was removed.
+
+### Security and implementation notes
+- The storage policy is an authenticated-role ALL policy restricted to the `private-business-files` bucket and `private.is_admin()`. That supports signed URL creation and object deletion only for users who satisfy the existing admin helper.
+- The contractor table includes a nullable `cv_storage_path` field; no schema change was required.
+- Signed URLs are temporary bearer links. Treat them as confidential while valid; individual signed links are not individually revocable.
+- The owner/admin role model remains intentionally unchanged. Both roles currently share the same database policy. A true role split requires an agreed permission matrix and matching database policies, not only hiding buttons in the browser.
+
+### Verification status
+- Supabase JavaScript reference checked for `createSignedUrl`, storage `remove`, and mutation `.select()` behavior.
+- Read-only inspection confirmed the bucket is private and its storage policy is restricted to authenticated administrators.
+- GitHub Pages workflow for code commit `c12d1953fdfc27eb55c96d87baa2bedac0da76be` was queued at the time of this log entry. Deployment is not yet confirmed.
+- No contractor files or business records were modified in this implementation session.
+- Interactive browser tests for CV upload, signed download, replacement, delete, and unauthorized denial remain pending. This code change is not yet considered end-to-end verified.
+
+### Next actions
+1. Confirm the GitHub Pages workflow result for the CV lifecycle commit.
+2. Perform authenticated browser tests using a synthetic contractor record and a dummy document; remove test data afterward.
+3. Resolve the role permission matrix and verify role-specific database policies before inviting additional staff.
+4. Continue with auth configuration checks, relationship display improvements, form validation and the Phase 1 test matrix.
