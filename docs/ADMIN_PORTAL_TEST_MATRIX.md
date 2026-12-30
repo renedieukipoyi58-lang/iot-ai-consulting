@@ -265,3 +265,11 @@ The synthetic invoice is retained temporarily for further tests; remove it after
 | PERSIST-AUTH-EXPENSE-01 | Sign out, sign in again, reopen Expenses | **PASS (user-reported)** | User confirmed Persistence Test Expense remained visible after signing back in. This does not test accounting integration, cross-browser access, or linked-record behavior. |
 
 The synthetic expense is retained temporarily for further tests; remove it after testing. No real expense data was used.
+
+
+## Follow-up sign-out/sign-in persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-AUTH-FOLLOWUP-01 | Sign out, sign in again, reopen Follow-ups | **PASS (user-reported)** | User confirmed Persistence Test Follow-up remained visible after signing back in. This does not test cross-browser access, linked-record behavior, or unauthorized-role denial. |
+
+The synthetic follow-up is retained temporarily for further tests; remove it after testing. No real customer data was used.
