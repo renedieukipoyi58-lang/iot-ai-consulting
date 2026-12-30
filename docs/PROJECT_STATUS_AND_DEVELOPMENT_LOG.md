@@ -431,3 +431,12 @@ During interactive testing, the user reported that client and project names in t
 - **EXP-04 Delete: PASS (user-reported).** User confirmed the synthetic expense **Bluegrass Industrial Test Expense** (vendor: Bluegrass Industrial Test Supplies LLC) was deleted successfully and disappeared from the list.
 - Expense create, detail/read, update and delete are now all user-confirmed for this synthetic workflow. Refresh persistence and broader relationship behavior remain unverified.
 - The synthetic expense has been removed. No real expense records were used.
+
+
+## Follow-ups module — 2026-12-30
+- User created a synthetic follow-up record and reported that it saved successfully.
+- User reported the follow-up subject was not clickable, so record detail/read test initially failed.
+- Updated `admin.html` to make the `activities.subject` field a clickable detail link and added readable labels for follow-up subject, activity type, details, and next-action date.
+- Code commit: `1c0d5991c2ecf3f5e75f764255f47e24c2f660c1`.
+- Deployment and browser retest are pending. Follow-up detail, update, and delete tests remain pending.
+- Synthetic test record is retained temporarily for the remaining tests; do not use real customer data.
