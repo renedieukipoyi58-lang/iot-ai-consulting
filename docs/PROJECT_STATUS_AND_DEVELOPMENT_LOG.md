@@ -558,3 +558,14 @@ During interactive testing, the user reported that client and project names in t
 - User confirmed deletion of temporary expense `Persistence Test Expense` from the Expenses module. Remaining temporary record: `Persistence Test Follow-up`.
 
 - User confirmed deletion of temporary follow-up `Persistence Test Follow-up` from the Follow-ups module. All six temporary persistence test records have now been reported deleted: client, project, contractor, invoice, expense, and follow-up. This records user confirmation; no independent database-wide absence query was performed.
+
+
+### Access-control security review — initial read-only findings (2026-12-30)
+- Supabase project `iot-ai-consulting` is `ACTIVE_HEALTHY` on PostgreSQL 17.12.
+- RLS is enabled on the seven business tables (`profiles`, `clients`, `projects`, `contractors`, `invoices`, `expenses`, `activities`). The six business-record tables have authenticated ALL policies gated by `private.is_admin()` in both USING and WITH CHECK; `profiles` SELECT is restricted to self or admin.
+- `private.is_admin()` is SECURITY DEFINER in the non-exposed `private` schema and has an explicitly empty search_path.
+- `private-business-files` bucket is configured as private (`public=false`). `storage.objects` has one policy restricting all operations for this bucket to authenticated users satisfying `private.is_admin()`.
+- Catalog inspection shows `anon` has table-level grants on `storage.objects`, but no anon RLS policy exists for `storage.objects`; anonymous access is therefore not demonstrated and must still be negatively tested. Consider reviewing least-privilege grants in a separate approved hardening change; no grants or policies were changed in this review.
+- Only one profile exists and it has role `owner`; no ordinary `member` account is currently available. Therefore a real authenticated-member denial test and private-CV denial test cannot yet be completed.
+- Supabase security issue check reports one warning: leaked-password protection disabled. No other security issue was returned by this check. Enablement requires review in Supabase Authentication password-security settings; no setting was changed.
+- No database, auth, storage, or permission changes were made during this read-only review.
