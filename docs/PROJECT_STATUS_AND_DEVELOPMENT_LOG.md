@@ -140,3 +140,42 @@ Each product requires a product requirements document, user journeys, data model
 
 ### Phase 1 verification boundary
 The database policy, trigger and bucket configuration have been inspected read-only. This does not yet prove interactive sign-in, CRUD, file upload/download, or role separation in a real browser session. Those require controlled test identities and interactive testing. No production data was inserted or changed during this inspection.
+
+
+## Admin portal source review — 2026-12-30
+
+Reviewed `admin.html` from the current `main` branch (blob SHA: `bed54f43cfc2351e6ca0f55cf62c564c09de5719`). This was a static source review; no browser session or live CRUD transaction was executed.
+
+### Confirmed implementation
+- Uses Supabase JS v2.89.0 with a publishable client key; no service-role key is present in the page.
+- Login uses email OTP/magic-link sign-in with `shouldCreateUser: false` and an explicit GitHub Pages redirect.
+- After session detection, the page reads the signed-in user's profile and permits only `owner` or `admin` roles into the portal.
+- Admin sections cover clients, projects, contractors, invoices, expenses and activities/follow-ups.
+- CRUD calls are made through the Supabase client and therefore depend on database RLS policies for enforcement.
+- Contractor CV uploads target the private `private-business-files` bucket and apply a client-side 10 MiB and extension check. Server-side bucket restrictions remain the actual enforcement boundary.
+- The dashboard explicitly labels financial figures as manually entered records, not bank/payment-processor data.
+
+### Defects and hardening work identified
+1. **CV file lifecycle is incomplete.** The UI uploads a new CV and stores its object path, but there is no download/open action. Replacing a CV does not remove the previous object, and deleting a contractor does not remove its stored CV. Failed database writes after successful upload can also leave orphaned objects. Implement safe signed downloads and controlled cleanup with failure handling.
+2. **Client-side file checks are not sufficient by themselves.** Preserve the private bucket and server-side MIME/size restrictions; consider stronger content validation and a safe download flow before accepting real applicant documents.
+3. **Delete operations are permanent from the UI.** The current confirmation is a generic browser confirm. Add clearer entity-specific confirmation and evaluate soft-delete/archive semantics before business records are used operationally.
+4. **Role model is coarse.** Both `owner` and `admin` receive the same portal access and the same broad table policies. Define separate permissions before inviting staff; do not assume the UI alone enforces roles.
+5. **Relationship fields are hard to interpret.** Project/client references are displayed as truncated UUIDs in tables. Resolve these to names for usability and add explicit relationship validation/error messages.
+6. **Validation and operational feedback need improvement.** Add server-backed validation, date/amount constraints, duplicate handling, and accessible inline errors instead of relying primarily on browser alerts.
+7. **No interactive test evidence yet.** Static inspection cannot establish OTP delivery/redirect, session persistence, RLS denial for unauthorized users, CRUD success, file upload/download, or mobile usability.
+
+### Workflow/deployment evidence
+- Latest documentation commit workflow run `52779397802` completed successfully.
+- The homepage deployment run `52777676330` completed successfully.
+- An earlier run `52777489254` failed, but a subsequent deployment for the same homepage commit succeeded. The latest successful documentation run does not itself prove a new website deployment was needed or performed.
+
+### Supabase change-awareness check
+Reviewed current Supabase December 2026 changelog results. The Dec 2 Storage signed-URL token change requires an expiry claim when generating tokens manually; use the supported Supabase client signed-URL API rather than hand-building tokens. The CLI v3 change affects CLI workflows (local by default and explicit hosted confirmation) but does not itself change this hosted project's database. Sources: https://supabase.com/changelog?tags=storage and https://supabase.com/changelog/supabase-cli-v3.
+
+### Phase 1 next implementation sequence
+1. Inspect current Auth URL/redirect configuration and leaked-password protection status.
+2. Verify grants and policy dependencies before any anonymous privilege revocation; preserve any deliberate public intake path.
+3. Define and implement contractor CV download/replacement/deletion lifecycle.
+4. Add explicit role matrix and safe archive/delete behavior.
+5. Run interactive tests using controlled test accounts and synthetic records only; record each result and remove test records/files afterward.
+6. Re-run security advisors and verify every implemented change. Do not describe the portal as production-ready until these tests pass.
