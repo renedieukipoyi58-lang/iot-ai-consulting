@@ -311,3 +311,6 @@ These are UI-level checks using synthetic records; database integrity and broade
 ### Synthetic QA record cleanup — 2026-12-30
 - `Persistence Test Applicant` — deleted successfully (user-confirmed).
 - Pending cleanup: `Persistence Test LLC`, `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, `Persistence Test Follow-up`.
+
+- `Persistence Test LLC` — deleted successfully (user-confirmed).
+- Remaining cleanup: `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, `Persistence Test Follow-up`.
