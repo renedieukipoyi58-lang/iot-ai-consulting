@@ -143,3 +143,15 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 - **INV-04 Delete: PASS (user-reported).** User confirmed the synthetic invoice `TEST-2026-001` was deleted successfully.
 - INV-01 create, INV-02 detail/read, INV-03 update and INV-04 delete are now all user-confirmed for the synthetic invoice workflow.
 - Refresh persistence and client/project relationship behavior remain unverified. No real financial records were used.
+
+
+## Expenses module interactive tests — 2026-12-30
+
+| ID | Area | Procedure | Expected result | Status |
+|---|---|---|---|---|
+| EXP-01 | Create expense | Save a synthetic expense | Expense appears in list | **Passed — user confirmed save** |
+| EXP-02 | Read/detail | Click the expense vendor name in the list | Expense detail view opens and shows vendor, category, amount, date and notes | **Failed — user reported vendor name is not clickable; code fix committed, deployment and browser retest pending** |
+| EXP-03 | Update expense | Edit the synthetic expense and save | Updated values persist without duplicate | Pending |
+| EXP-04 | Delete expense | Delete only the synthetic expense | Record disappears | Pending |
+
+The EXP-02 code correction adds expense vendor names to the shared detail-link condition and improves labels for expense-specific fields. Commit: `fba350a0af5c2a24e0173f3cb82e737e3ad72b1e`. Browser verification is still required after deployment. Use synthetic records only.
