@@ -130,3 +130,13 @@ Each product requires a product requirements document, user journeys, data model
 ### Current risk / action
 - Do not connect public intake forms to these tables until their intended anonymous submission design is implemented with a dedicated, narrow, validated workflow (for example, a controlled Edge Function or a dedicated intake table/policy).
 - Next: verify the auth-user profile trigger, storage bucket configuration, Auth settings, and full admin CRUD paths. Then implement and test least-privilege changes with a documented rollback path.
+
+
+### Auth trigger and private file bucket review — 2026-12-30
+- Confirmed an AFTER INSERT trigger on `auth.users`: `on_business_auth_user_created` calls `private.handle_new_business_user()`.
+- The trigger function is SECURITY DEFINER, resides in `private`, pins `search_path` to empty, and inserts a new profile with the fixed default role `member`. User metadata is used only to populate the display name, not to grant authorization.
+- Confirmed `private-business-files` is a private bucket, with a 10 MiB file-size limit and PDF, DOC and DOCX MIME types allowed.
+- Storage object policy is limited to authenticated owner/admin users via `private.is_admin()`.
+
+### Phase 1 verification boundary
+The database policy, trigger and bucket configuration have been inspected read-only. This does not yet prove interactive sign-in, CRUD, file upload/download, or role separation in a real browser session. Those require controlled test identities and interactive testing. No production data was inserted or changed during this inspection.
