@@ -185,3 +185,11 @@ The EXP-02 code correction adds expense vendor names to the shared detail-link c
 | PERSIST-CLIENT-01 | Create synthetic client, refresh dashboard, reopen Clients | **PASS (user-reported)** | User confirmed `Persistence Test LLC` remained visible after refreshing the page. Sign-out/sign-in and cross-browser persistence are not yet tested. |
 
 The synthetic client is retained temporarily for further persistence checks; remove it after testing. No real customer data was used.
+
+
+## Project refresh persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-PROJECT-01 | Create synthetic project, refresh dashboard, reopen Projects | **PASS (user-reported)** | User confirmed `Persistence Test Project` remained visible after refreshing the page. Sign-out/sign-in and cross-browser persistence are not yet tested. |
+
+The synthetic project is retained temporarily for further persistence checks; remove it after testing. No real project data was used.
