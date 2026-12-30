@@ -361,3 +361,10 @@ During interactive testing, the user reported that client and project names in t
 - **Upload/save: PASS (user-reported).** User attached a harmless dummy PDF to the synthetic Alex Morgan contractor record and confirmed the save succeeded.
 - The result confirms the interactive upload/save flow from the user's browser. It does not independently verify the stored object, its privacy, MIME/size enforcement, or download behavior.
 - Signed download, replacement, and deletion/cleanup remain pending.
+
+
+### Contractor detail and CV download issue — 2026-12-30
+- During interactive testing, user reported contractor names were not clickable and the CV download action could not be activated successfully.
+- Source review confirmed contractor name cells were not included in the client/project detail-link condition. The CV download handler created a new-tab link after an asynchronous signed-URL request, which may be blocked by browser popup restrictions.
+- Fix committed to `admin.html`: contractor names now open a detail view; contractor details show CV attachment status and a Download CV action; signed downloads navigate the current tab to the short-lived signed URL to avoid the asynchronous new-tab popup behavior.
+- This is a code-level correction only. Browser verification and deployment are pending. Do not mark contractor detail or download as passed until the user tests the published update.
