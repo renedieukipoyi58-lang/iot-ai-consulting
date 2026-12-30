@@ -512,3 +512,9 @@ During interactive testing, the user reported that client and project names in t
 - **Follow-up authenticated-session persistence: PASS (user-reported).** Following sign-out and sign-in, the user confirmed the synthetic follow-up **Persistence Test Follow-up** remained visible in Follow-ups.
 - This verifies visibility of this test record after a fresh authenticated session in the tested browser. It does not establish cross-browser/device persistence, linked-record behavior, or complete authentication/security behavior.
 - The synthetic follow-up remains temporarily for further testing; remove it after all planned persistence and relationship checks. No real customer data was used.
+
+
+### Synthetic client/project/invoice relationship checks — 2026-12-30
+- **Project → Client relationship: PASS (user-reported).** In the `Persistence Test Project` detail view, the user confirmed the `Persistence Test LLC` client is visible.
+- **Invoice → Client relationship: PASS (user-reported).** In invoice `PERSIST-2026-001`, the user confirmed the `Persistence Test LLC` client can be seen/selected.
+- These checks establish the visible client association in the tested UI; they do not independently verify database foreign-key integrity, all relationship operations, or cross-role access. Synthetic test records only.
