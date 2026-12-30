@@ -273,3 +273,12 @@ The synthetic expense is retained temporarily for further tests; remove it after
 | PERSIST-AUTH-FOLLOWUP-01 | Sign out, sign in again, reopen Follow-ups | **PASS (user-reported)** | User confirmed Persistence Test Follow-up remained visible after signing back in. This does not test cross-browser access, linked-record behavior, or unauthorized-role denial. |
 
 The synthetic follow-up is retained temporarily for further tests; remove it after testing. No real customer data was used.
+
+
+## Client relationship checks — 2026-12-30
+| Test ID | Relationship / action | Result | Evidence / notes |
+|---|---|---|---|
+| REL-PROJECT-CLIENT-01 | Open `Persistence Test Project` and verify linked client | **PASS (user-reported)** | User confirmed `Persistence Test LLC` is visible in the project detail view. |
+| REL-INVOICE-CLIENT-01 | Open `PERSIST-2026-001` and verify client is visible/selectable | **PASS (user-reported)** | User confirmed `Persistence Test LLC` can be seen/selected in the invoice. |
+
+These are UI-level checks using synthetic records; database integrity and broader relationship workflows remain to be tested.
