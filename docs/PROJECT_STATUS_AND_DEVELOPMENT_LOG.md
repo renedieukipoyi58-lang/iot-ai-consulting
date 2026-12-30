@@ -476,3 +476,9 @@ During interactive testing, the user reported that client and project names in t
 - **Follow-up persistence: PASS (user-reported).** User created the synthetic follow-up **Persistence Test Follow-up** (details: "Testing follow-up persistence after refresh."; status Open; due date 2026-12-31) and confirmed it remained visible in Follow-ups after refreshing the published admin dashboard.
 - This verifies that this synthetic follow-up survives a page refresh in the tested browser session. It does not verify sign-out/sign-in persistence, cross-browser persistence, or linked client/project behavior.
 - The synthetic follow-up remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real customer data was used.
+
+
+### Client sign-out/sign-in persistence browser test — 2026-12-30
+- **Client authenticated-session persistence: PASS (user-reported).** After signing out and signing back in through the admin portal, the user confirmed the synthetic client **Persistence Test LLC** remained available in Clients.
+- This verifies visibility of this test record after a fresh authenticated session in the tested browser. It does not establish cross-browser/device persistence or complete authentication/security behavior.
+- The synthetic client remains temporarily for further testing; remove it after all planned persistence and relationship checks. No real customer data was used.
