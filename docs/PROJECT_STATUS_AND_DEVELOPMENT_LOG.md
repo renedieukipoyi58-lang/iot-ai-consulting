@@ -438,5 +438,5 @@ During interactive testing, the user reported that client and project names in t
 - User reported the follow-up subject was not clickable, so record detail/read test initially failed.
 - Updated `admin.html` to make the `activities.subject` field a clickable detail link and added readable labels for follow-up subject, activity type, details, and next-action date.
 - Code commit: `1c0d5991c2ecf3f5e75f764255f47e24c2f660c1`.
-- Deployment and browser retest are pending. Follow-up detail, update, and delete tests remain pending.
+- User confirmed the follow-up subject is now clickable and opens the detail view after deployment (FUP-02 PASS, user-reported). Follow-up update and delete tests remain pending.
 - Synthetic test record is retained temporarily for the remaining tests; do not use real customer data.
