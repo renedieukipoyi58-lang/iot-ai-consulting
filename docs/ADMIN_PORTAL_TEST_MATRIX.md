@@ -30,7 +30,7 @@ Portal: https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
 | CV-03 | Replace | Upload second dummy PDF to same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
 | CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
 | CV-05 | Deny | Request CV as unauthenticated or non-admin user | Storage policy denies access | Pending controlled negative test |
-| DATA-01 | Relationships | Add synthetic project, invoice, and activity linked to synthetic client/project | Relationship fields save correctly; displayed IDs/labels verified | **Partially tested — synthetic project created and its detail view opened; relationship behavior and remaining records pending** |
+| DATA-01 | Relationships | Add synthetic project, invoice, and activity linked to synthetic client/project | Relationship fields save correctly; displayed IDs/labels verified | **Partially tested — synthetic project created, opened, and updated; relationship behavior and remaining records pending** |
 | SEC-01 | Anonymous API | Request business tables without user session | No business rows readable or writable | SQL grants verified; HTTP test pending |
 | SEC-02 | RLS | Attempt business-table DML as normal authenticated member | RLS denies operation | Policy inspection verified; live request test pending |
 
@@ -73,4 +73,4 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 |---|---|---|---|---|
 | VIEW-01 | Client detail | Click synthetic client name in Clients list | Correct client detail view opens | **Passed — user confirmed clickable client name opens details** |
 | VIEW-02 | Project detail | Click synthetic project name in Projects list | Correct project detail view opens | **Passed — user confirmed Bluegrass Industrial Monitoring Pilot detail view opened** |
-| VIEW-03 | Detail actions | Use Edit record and Delete from detail view | Edit opens the correct record; delete removes only the selected record | Pending |
+| VIEW-03 | Detail actions | Use Edit record and Delete from detail view | Edit opens the correct record; delete removes only the selected record | **Partially passed — Edit opened the project record and save succeeded; Delete pending** |
