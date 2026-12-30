@@ -30,7 +30,7 @@ Portal: https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
 | CV-03 | Replace | Upload second dummy PDF to same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
 | CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
 | CV-05 | Deny | Request CV as unauthenticated or non-admin user | Storage policy denies access | Pending controlled negative test |
-| DATA-01 | Relationships | Add synthetic project, invoice, and activity linked to synthetic client/project | Relationship fields save correctly; displayed IDs/labels verified | Pending |
+| DATA-01 | Relationships | Add synthetic project, invoice, and activity linked to synthetic client/project | Relationship fields save correctly; displayed IDs/labels verified | **Partially tested — synthetic project creation confirmed; relationship behavior and remaining records pending** |
 | SEC-01 | Anonymous API | Request business tables without user session | No business rows readable or writable | SQL grants verified; HTTP test pending |
 | SEC-02 | RLS | Attempt business-table DML as normal authenticated member | RLS denies operation | Policy inspection verified; live request test pending |
 
