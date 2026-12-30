@@ -368,3 +368,11 @@ During interactive testing, the user reported that client and project names in t
 - Source review confirmed contractor name cells were not included in the client/project detail-link condition. The CV download handler created a new-tab link after an asynchronous signed-URL request, which may be blocked by browser popup restrictions.
 - Fix committed to `admin.html`: contractor names now open a detail view; contractor details show CV attachment status and a Download CV action; signed downloads navigate the current tab to the short-lived signed URL to avoid the asynchronous new-tab popup behavior.
 - This is a code-level correction only. Browser verification and deployment are pending. Do not mark contractor detail or download as passed until the user tests the published update.
+
+
+### Contractor detail navigation and CV download browser verification — 2026-12-30
+- **CONT-DETAIL: PASS (user-reported).** After GitHub Pages deployment run #48 completed successfully, the user refreshed the admin portal, clicked the synthetic contractor **Alex Morgan** applicant name, and confirmed the contractor detail view opens.
+- **CV-02: PASS (user-reported).** The user confirmed the dummy CV file downloads successfully from the contractor workflow.
+- This verifies name navigation and the authorized user's download action in the published browser session. It does not independently verify storage object privacy, signed-URL expiry, replacement cleanup, deletion cleanup, or denial for unauthorized users.
+- GitHub Pages workflow run #48 (`52791901940`) was the latest deployment run observed; it was in progress when first checked. The user subsequently confirmed it completed successfully before performing these browser tests.
+- **Remaining contractor tests:** CV replacement (CV-03), contractor deletion and associated file cleanup (CV-04), and negative authorization test (CV-05) remain pending. Keep the synthetic Alex Morgan record and dummy CV until these tests are complete, then remove them and verify cleanup.
