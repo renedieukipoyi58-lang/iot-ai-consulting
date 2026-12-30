@@ -45,11 +45,12 @@ async function renderPage(){
  if(activePage==='overview'){await renderOverview();return;}
  const c=config[activePage];rows=await getRows(c.table);
  const headers=c.cols.map(k=>'<th>'+esc(k.replaceAll('_',' '))+'</th>').join('');
- const body=rows.map(r=>'<tr>'+c.cols.map(k=>'<td>'+cellValue(c.table,k,r[k])+'</td>').join('')+'<td><div class="actions"><button class="secondary edit" data-id="'+r.id+'">Edit</button><button class="danger del" data-id="'+r.id+'">Delete</button></div></td></tr>').join('');
+ const body=rows.map(r=>{const cv=c.table==='contractors'&&r.cv_storage_path?'<button class="secondary cv" data-path="'+esc(r.cv_storage_path)+'">Download CV</button>':'';return '<tr>'+c.cols.map(k=>'<td>'+cellValue(c.table,k,r[k])+'</td>').join('')+'<td><div class="actions">'+cv+'<button class="secondary edit" data-id="'+r.id+'">Edit</button><button class="danger del" data-id="'+r.id+'">Delete</button></div></td></tr>';}).join('');
  page.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h1>'+esc(c.title)+'</h1><p class="sub">Manage your company '+esc(c.title.toLowerCase())+'.</p></div><button class="primary" id="add">＋ Add '+esc(c.title.replace(/s$/,''))+'</button></div><section class="panel"><div class="panel-head"><div><h2>All '+esc(c.title.toLowerCase())+'</h2><p>Showing up to 100 most recent records</p></div><button class="secondary" id="refresh">Refresh</button></div><div class="table-wrap"><table><thead><tr>'+headers+'<th>Actions</th></tr></thead><tbody>'+body+'</tbody></table>'+(rows.length?'':'<div class="empty">No records yet. Add your first record to get started.</div>')+'</div></section>';
  $('#add').onclick=()=>openForm(c);$('#refresh').onclick=renderPage;
  page.querySelectorAll('.edit').forEach(b=>b.onclick=()=>openForm(c,rows.find(r=>r.id===b.dataset.id)));
  page.querySelectorAll('.del').forEach(b=>b.onclick=()=>deleteRecord(c,b.dataset.id));
+ page.querySelectorAll('.cv').forEach(b=>b.onclick=()=>downloadCv(b.dataset.path));
  }catch(err){page.innerHTML='<div class="panel empty">Could not load this section: '+esc(err.message)+'</div>';}
 }
 function cellValue(table,k,v){
@@ -84,22 +85,24 @@ async function openForm(c,row=null){
   else {el=document.createElement('input');el.type=type==='file'?'file':type==='datetime-local'?'datetime-local':type;if(type==='file')el.accept='.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';}
   el.id='f_'+key;el.name=key;if(extra===true)el.required=true;
   if(type!=='file'&&row&&row[key]!=null)el.value=type==='datetime-local'?String(row[key]).slice(0,16):row[key];
-  if(type==='file'&&row?.cv_storage_path){const note=document.createElement('div');note.className='hint';note.textContent='Current CV file is stored privately.';wrap.append(note);}
+  if(type==='file'&&row?.cv_storage_path){const note=document.createElement('div');note.className='hint';note.textContent='A CV is currently stored in the private company bucket. ';const dl=document.createElement('button');dl.type='button';dl.className='secondary';dl.textContent='Download current CV';dl.onclick=()=>downloadCv(row.cv_storage_path);note.append(dl);wrap.append(note);}
   wrap.append(el);form.append(wrap);
  }
  const actions=document.createElement('div');actions.className='wide actions';actions.style.justifyContent='flex-end';actions.innerHTML='<button type="button" class="secondary" id="cancel">Cancel</button><button type="submit" class="primary">Save record</button>';form.append(actions);
  $('#cancel').onclick=closeForm;$('#overlay').classList.add('show');
- form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('[type=submit]');submit.disabled=true;try{
+ form.onsubmit=async e=>{e.preventDefault();const submit=form.querySelector('[type=submit]');submit.disabled=true;let uploadedPath=null;try{
   const obj={};for(const [key,label,type] of c.fields){if(type==='file')continue;let v=form.elements[key].value;obj[key]=v===''?null:v;if(type==='number'&&v!=='')obj[key]=Number(v);}
   if(c.table==='invoices'&&!obj.currency)obj.currency='USD';if(c.table==='expenses'&&!obj.currency)obj.currency='USD';
-  if(c.table==='contractors'){const f=form.elements.cv_storage_path.files[0];if(f){if(f.size>10*1024*1024)throw new Error('CV must be 10 MB or smaller.');const ext=f.name.split('.').pop().toLowerCase();if(!['pdf','doc','docx'].includes(ext))throw new Error('Upload a PDF, DOC or DOCX file.');const path='contractors/'+crypto.randomUUID()+'/'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await supabase.storage.from('private-business-files').upload(path,f,{upsert:false});if(error)throw error;obj.cv_storage_path=path;}}
-  if(row){const {error}=await supabase.from(c.table).update(obj).eq('id',row.id);if(error)throw error;}else{const {error}=await supabase.from(c.table).insert(obj);if(error)throw error;}
+  if(c.table==='contractors'){const f=form.elements.cv_storage_path.files[0];if(f){if(f.size>10*1024*1024)throw new Error('CV must be 10 MB or smaller.');const ext=f.name.split('.').pop().toLowerCase();if(!['pdf','doc','docx'].includes(ext))throw new Error('Upload a PDF, DOC or DOCX file.');const path='contractors/'+crypto.randomUUID()+'/'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await supabase.storage.from('private-business-files').upload(path,f,{upsert:false});if(error)throw error;uploadedPath=path;obj.cv_storage_path=path;}}
+  if(row){const {data,error}=await supabase.from(c.table).update(obj).eq('id',row.id).select('id').maybeSingle();if(error)throw error;if(!data)throw new Error('No record was updated. Check your access permissions and try again.');if(c.table==='contractors'&&uploadedPath&&row.cv_storage_path){const {error:removeError}=await supabase.storage.from('private-business-files').remove([row.cv_storage_path]);if(removeError)alert('Record updated, but the previous CV could not be removed from storage: '+removeError.message);}}
+  else{const {data,error}=await supabase.from(c.table).insert(obj).select('id').maybeSingle();if(error)throw error;if(!data)throw new Error('The new record was not returned. Check your access permissions and try again.');}
   closeForm();await renderPage();
- }catch(err){alert('Could not save: '+err.message);}finally{submit.disabled=false;}};
+ }catch(err){if(uploadedPath){const {error:cleanupError}=await supabase.storage.from('private-business-files').remove([uploadedPath]);if(cleanupError)console.error('Could not clean up unused upload:',cleanupError.message);}alert('Could not save: '+err.message);}finally{submit.disabled=false;}};
 }
 function closeForm(){$('#overlay').classList.remove('show');}
 $('#closeModal').onclick=closeForm;$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeForm();});
-async function deleteRecord(c,id){if(!confirm('Delete this record? This cannot be undone.'))return;const {error}=await supabase.from(c.table).delete().eq('id',id);if(error)alert(error.message);else renderPage();}
+async function downloadCv(path){const {data,error}=await supabase.storage.from('private-business-files').createSignedUrl(path,60,{download:true});if(error||!data?.signedUrl){alert('Could not create a secure CV download link: '+(error?.message||'No signed URL returned.'));return;}const a=document.createElement('a');a.href=data.signedUrl;a.target='_blank';a.rel='noopener noreferrer';a.click();}
+async function deleteRecord(c,id){if(!confirm('Delete this record? This cannot be undone.'))return;const record=rows.find(r=>r.id===id);const {data,error}=await supabase.from(c.table).delete().eq('id',id).select('id').maybeSingle();if(error){alert(error.message);return;}if(!data){alert('No record was deleted. Check your access permissions and try again.');return;}if(c.table==='contractors'&&record?.cv_storage_path){const {error:removeError}=await supabase.storage.from('private-business-files').remove([record.cv_storage_path]);if(removeError)alert('The contractor record was deleted, but its CV file could not be removed: '+removeError.message);}await renderPage();}
 supabase.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){location.reload();}else if(session&&$('#app').style.display==='none'){boot();}});
 boot();
 </script></body></html>
