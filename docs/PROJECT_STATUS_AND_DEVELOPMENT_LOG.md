@@ -556,3 +556,5 @@ During interactive testing, the user reported that client and project names in t
 - User confirmed deletion of temporary invoice `PERSIST-2026-001` from the Invoices module. Remaining temporary records: `Persistence Test Expense` and `Persistence Test Follow-up`.
 
 - User confirmed deletion of temporary expense `Persistence Test Expense` from the Expenses module. Remaining temporary record: `Persistence Test Follow-up`.
+
+- User confirmed deletion of temporary follow-up `Persistence Test Follow-up` from the Follow-ups module. All six temporary persistence test records have now been reported deleted: client, project, contractor, invoice, expense, and follow-up. This records user confirmation; no independent database-wide absence query was performed.
