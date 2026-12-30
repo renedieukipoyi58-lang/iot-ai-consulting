@@ -355,3 +355,9 @@ During interactive testing, the user reported that client and project names in t
   - Notes identify it as synthetic test data.
 - No CV was attached during creation. CV upload/download/replacement and contractor edit/delete remain untested.
 - This record is synthetic and must be removed after the contractor workflow tests.
+
+
+### Contractor CV upload test — 2026-12-30
+- **Upload/save: PASS (user-reported).** User attached a harmless dummy PDF to the synthetic Alex Morgan contractor record and confirmed the save succeeded.
+- The result confirms the interactive upload/save flow from the user's browser. It does not independently verify the stored object, its privacy, MIME/size enforcement, or download behavior.
+- Signed download, replacement, and deletion/cleanup remain pending.
