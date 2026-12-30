@@ -119,3 +119,14 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 ### Contractor deletion browser test update — 2026-12-30
 - **Contractor record deletion: PASS (user-reported).** User confirmed successful deletion of the synthetic Alex Morgan record.
 - **Associated CV cleanup: Pending.** The browser confirmation does not establish that the old and replacement CV objects were removed from private Storage. Verify object cleanup before marking CV-04 fully passed.
+
+
+## Invoices module initial test — 2026-12-30
+
+| ID | Area | Procedure | Expected result | Status |
+|---|---|---|---|---|
+| INV-01 | Create invoice | Save a synthetic draft invoice | Invoice appears in list | **Passed — user confirmed save** |
+| INV-02 | Read/detail | Click invoice number in list | Invoice detail view opens with invoice fields and readable related client/project names where available | **Failed — user reports invoice number is not clickable; Edit action works. Code correction committed; deployment and retest pending** |
+| INV-03 | Update invoice | Edit synthetic invoice and save | Updated values persist without duplicate | Pending |
+| INV-04 | Delete invoice | Delete synthetic invoice | Record disappears | Pending |
+
