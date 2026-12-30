@@ -404,3 +404,8 @@ During interactive testing, the user reported that client and project names in t
 - **INV-02 Read/detail: PASS (user-reported).** User confirmed the synthetic invoice number now opens its detail view on the published admin portal.
 - **INV-03 Update: PASS (user-reported).** User edited the synthetic invoice description to `Updated synthetic invoice — edit functionality verification.` and confirmed the save succeeded.
 - Invoice deletion remains pending. Refresh persistence and linked client/project relationship behavior remain unverified. Continue using synthetic financial records only.
+
+
+### Invoice deletion browser verification — 2026-12-30
+- **INV-04 Delete: PASS (user-reported).** User confirmed the synthetic invoice `TEST-2026-001` was deleted successfully from the admin portal.
+- Invoice create, detail/read, update and delete have now all been user-confirmed for the synthetic invoice workflow. Refresh persistence and linked client/project relationship behavior remain unverified. No real financial records were used.
