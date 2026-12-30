@@ -257,3 +257,11 @@ The synthetic contractor is retained temporarily for further tests; remove it af
 | PERSIST-AUTH-INVOICE-01 | Sign out, sign in again, reopen Invoices | **PASS (user-reported)** | User confirmed PERSIST-2026-001 remained visible after signing back in. This does not test payment processing, cross-browser access, or linked-record behavior. |
 
 The synthetic invoice is retained temporarily for further tests; remove it after testing. No real financial data was used.
+
+
+## Expense sign-out/sign-in persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-AUTH-EXPENSE-01 | Sign out, sign in again, reopen Expenses | **PASS (user-reported)** | User confirmed Persistence Test Expense remained visible after signing back in. This does not test accounting integration, cross-browser access, or linked-record behavior. |
+
+The synthetic expense is retained temporarily for further tests; remove it after testing. No real expense data was used.
