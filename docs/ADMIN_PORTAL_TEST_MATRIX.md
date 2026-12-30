@@ -58,3 +58,10 @@ Portal: https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
 ## Sign-off criteria
 
 Phase 1 admin portal verification is complete only after all applicable AUTH, CRUD, CV, DATA, and SEC tests pass, failures are fixed and retested, synthetic records/files are removed, and evidence is recorded here and in the main development log.
+
+
+## Client and project detail views — added 2026-12-30
+
+- User identified that client and project names were not clickable in their lists.
+- Code change committed in `admin.html` (commit `a7424db03f33101e63f47276493f654c4967d9ba`): names now open a read-only detail view with available fields and Close/Edit/Delete actions; project details resolve the client name when available.
+- **Status: Awaiting deployment and user browser verification.** Do not mark as passed until verified on the published admin portal.
