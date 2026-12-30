@@ -398,3 +398,9 @@ During interactive testing, the user reported that client and project names in t
 - Source review confirmed the shared record-link condition currently covers client names, project names and contractor names, but not invoice numbers. The shared detail modal can display the configured invoice fields, but invoice client/project references should be resolved to readable names where available.
 - A targeted code correction is being committed to make invoice numbers clickable and show invoice details with resolved client/project labels where possible. Deployment and browser retest remain pending.
 - No real financial records or customer information should be used; the invoice is synthetic test data.
+
+
+### Invoice detail and update browser verification — 2026-12-30
+- **INV-02 Read/detail: PASS (user-reported).** User confirmed the synthetic invoice number now opens its detail view on the published admin portal.
+- **INV-03 Update: PASS (user-reported).** User edited the synthetic invoice description to `Updated synthetic invoice — edit functionality verification.` and confirmed the save succeeded.
+- Invoice deletion remains pending. Refresh persistence and linked client/project relationship behavior remain unverified. Continue using synthetic financial records only.
