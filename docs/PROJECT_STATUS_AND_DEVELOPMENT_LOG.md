@@ -418,3 +418,10 @@ During interactive testing, the user reported that client and project names in t
 - Code fix committed to `admin.html` in commit `fba350a0af5c2a24e0173f3cb82e737e3ad72b1e`: expense vendor names now open the shared record detail view.
 - **Deployment and browser retest pending.** Do not mark EXP-02 passed until the published portal is refreshed and the user confirms the detail view opens.
 - Continue with synthetic data only; do not edit or delete real expense records.
+
+
+### Expenses detail and update browser verification — 2026-12-30
+- **EXP-02 Read/detail: PASS (user-reported).** After refreshing the published admin portal, the user clicked the synthetic vendor name **Bluegrass Industrial Test Supplies LLC** and confirmed the expense detail view opens.
+- **EXP-03 Update: PASS (user-reported).** User edited the synthetic expense description to `Updated synthetic expense — edit functionality verification.` and confirmed the save succeeded.
+- **EXP-04 Delete: Pending.** Delete only this synthetic expense after the user confirms the record is the test entry, then verify it disappears.
+- Expense create, detail/read and update are now user-confirmed. Refresh persistence and storage/relationship behavior remain unverified. No real expense data was used.
