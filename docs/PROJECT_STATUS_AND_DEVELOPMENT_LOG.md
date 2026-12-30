@@ -390,3 +390,11 @@ During interactive testing, the user reported that client and project names in t
 - **Contractor record deletion: PASS (user-reported).** User confirmed the synthetic Alex Morgan contractor record was deleted successfully.
 - **CV object cleanup: Pending verification.** The record deletion result does not independently confirm that the associated replacement CV object, or any prior CV object, was removed from the private Storage bucket. No claim of file cleanup is made.
 - The synthetic contractor record is now removed from the admin list. Remaining contractor security checks (unauthorized access denial) and storage-object cleanup verification are outstanding.
+
+
+### Invoices module — initial synthetic test and detail-view defect — 2026-12-30
+- **Create: PASS (user-reported).** User confirmed the synthetic invoice saved successfully using test-only information.
+- **Read/detail navigation: FAIL (user-reported).** User reported the invoice number cannot be clicked to open invoice details, although the Edit action works.
+- Source review confirmed the shared record-link condition currently covers client names, project names and contractor names, but not invoice numbers. The shared detail modal can display the configured invoice fields, but invoice client/project references should be resolved to readable names where available.
+- A targeted code correction is being committed to make invoice numbers clickable and show invoice details with resolved client/project labels where possible. Deployment and browser retest remain pending.
+- No real financial records or customer information should be used; the invoice is synthetic test data.
