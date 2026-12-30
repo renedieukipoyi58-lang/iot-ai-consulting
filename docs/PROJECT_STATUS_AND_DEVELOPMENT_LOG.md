@@ -537,3 +537,5 @@ During interactive testing, the user reported that client and project names in t
 - User-confirmed reverse relationship: `Persistence Test LLC` displays related invoice `PERSIST-2026-001`. Client ↔ Invoice relationship is verified in both directions.
 
 - User-confirmed reverse relationship: `Persistence Test LLC` displays related activity/follow-up `Persistence Test Follow-up`. Client ↔ Follow-up relationship is verified in both directions.
+
+- User-confirmed reverse relationship: `Persistence Test Project` displays related activity/follow-up `Persistence Test Follow-up`. Project ↔ Follow-up relationship is verified in both directions.
