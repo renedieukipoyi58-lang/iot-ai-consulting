@@ -324,3 +324,11 @@ During interactive testing, the user reported that client and project names in t
 - GitHub accepted the code update in commit `a7424db03f33101e63f47276493f654c4967d9ba`.
 - Browser behavior and GitHub Pages deployment have not yet been verified. The feature must be tested on the published site after the Pages workflow succeeds.
 - Do not mark client/project detail-view testing as passed until the user confirms the names open the correct details and the actions work.
+
+
+### Client/project detail-view browser verification update — 2026-12-30
+- **Projects detail view: PASS (user-reported).** After the published site was refreshed, the user clicked the synthetic project name **Bluegrass Industrial Monitoring Pilot** and confirmed that its detail view opened.
+- **Client detail view: PASS (user-reported).** The user had separately confirmed that the client name is now clickable and opens its detail view.
+- This verifies that the newly deployed name-to-detail navigation is functioning for the tested client and project views.
+- The detail-view Edit and Delete actions have not yet been exercised as part of this specific detail-view test. Project update/delete and refresh persistence remain pending.
+- The project is synthetic test data and should remain until the remaining project tests are complete, then be deleted and cleanup confirmed.
