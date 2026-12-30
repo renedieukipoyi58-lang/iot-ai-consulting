@@ -241,3 +241,11 @@ The synthetic client is retained temporarily for further tests; remove it after 
 | PERSIST-AUTH-PROJECT-01 | Sign out, sign in again, reopen Projects | **PASS (user-reported)** | User confirmed Persistence Test Project remained visible after signing back in. This does not test other modules, cross-browser access, or unauthorized-role denial. |
 
 The synthetic project is retained temporarily for further tests; remove it after testing. No real project data was used.
+
+
+## Contractor sign-out/sign-in persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-AUTH-CONTRACTOR-01 | Sign out, sign in again, reopen Contractors | **PASS (user-reported)** | User confirmed Persistence Test Applicant remained visible after signing back in. CV access, cross-browser access, and unauthorized-role denial are not tested. |
+
+The synthetic contractor is retained temporarily for further tests; remove it after testing. No real applicant data was used.
