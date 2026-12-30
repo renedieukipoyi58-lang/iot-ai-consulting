@@ -162,3 +162,9 @@ The EXP-02 code correction adds expense vendor names to the shared detail-link c
 - **EXP-03 Update: PASS (user-reported).** User changed the description to `Updated synthetic expense — edit functionality verification.` and confirmed the save succeeded.
 - **EXP-04 Delete: Pending.** Delete only the synthetic expense and confirm it disappears from the list.
 - EXP-01 create, EXP-02 detail/read and EXP-03 update are user-confirmed. Refresh persistence remains unverified; no real expense records were used.
+
+
+### Expenses deletion browser test update — 2026-12-30
+- **EXP-04 Delete: PASS (user-reported).** User confirmed the synthetic expense **Bluegrass Industrial Test Expense** disappeared from the Expenses list after deletion.
+- EXP-01 create, EXP-02 detail/read, EXP-03 update and EXP-04 delete are now all user-confirmed for the synthetic expense workflow.
+- Refresh persistence remains unverified. The test expense has been removed; no real expense records were used.
