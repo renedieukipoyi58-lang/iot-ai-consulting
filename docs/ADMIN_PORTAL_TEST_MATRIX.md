@@ -85,3 +85,12 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 | CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
 | CV-03 | Replace | Upload a second dummy PDF to the same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
 | CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
+
+
+## Contractor usability fixes — 2026-12-30
+
+- User reported contractor names were not clickable and CV download did not work.
+- Code correction: contractor full names now open the shared detail view, and the detail view includes CV status plus a Download CV action when a CV is stored.
+- Code correction: signed CV download now navigates the current tab to the signed URL, avoiding a new-tab popup initiated after an asynchronous request.
+- **Status: code committed; Pages deployment and browser retest pending.**
+- CV-02 remains pending until the user confirms the dummy PDF downloads.
