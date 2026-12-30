@@ -376,3 +376,9 @@ During interactive testing, the user reported that client and project names in t
 - This verifies name navigation and the authorized user's download action in the published browser session. It does not independently verify storage object privacy, signed-URL expiry, replacement cleanup, deletion cleanup, or denial for unauthorized users.
 - GitHub Pages workflow run #48 (`52791901940`) was the latest deployment run observed; it was in progress when first checked. The user subsequently confirmed it completed successfully before performing these browser tests.
 - **Remaining contractor tests:** CV replacement (CV-03), contractor deletion and associated file cleanup (CV-04), and negative authorization test (CV-05) remain pending. Keep the synthetic Alex Morgan record and dummy CV until these tests are complete, then remove them and verify cleanup.
+
+
+### Contractor CV replacement browser test — 2026-12-30
+- **CV-03 upload/save: PASS (user-reported).** User replaced the dummy CV on the synthetic Alex Morgan contractor record with a second harmless dummy PDF and confirmed the save succeeded.
+- This confirms the replacement form and save flow reported success in the user's browser. The new stored object path, old-object deletion, and any cleanup warning have not been independently inspected; storage cleanup therefore remains unverified.
+- Keep the synthetic contractor until deletion/cleanup testing is complete. Do not use real applicant data or CVs for these tests.
