@@ -112,3 +112,5 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 ### CV replacement browser test update — 2026-12-30
 - **CV-03 upload/save: PASS (user-reported).** User uploaded a second harmless dummy PDF to the synthetic Alex Morgan contractor record and confirmed the save succeeded.
 - **Cleanup verification: Pending.** The user has not yet confirmed whether the previous storage object was removed or whether a cleanup warning appeared. Do not treat the full CV-03 acceptance criterion as passed until this is checked.
+
+- User reported that no warning or error appeared after saving the replacement CV. This does not independently prove old-object deletion; cleanup verification remains pending.
