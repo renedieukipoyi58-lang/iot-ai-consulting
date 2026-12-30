@@ -74,3 +74,14 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 | VIEW-01 | Client detail | Click synthetic client name in Clients list | Correct client detail view opens | **Passed — user confirmed clickable client name opens details** |
 | VIEW-02 | Project detail | Click synthetic project name in Projects list | Correct project detail view opens | **Passed — user confirmed Bluegrass Industrial Monitoring Pilot detail view opened** |
 | VIEW-03 | Detail actions | Use Edit record and Delete from detail view | Edit opens the correct record; delete removes only the selected record | **Partially passed — project Edit and Delete passed (user-reported); client detail actions pending** |
+
+
+## Contractors module interactive tests — 2026-12-30
+
+| ID | Area | Procedure | Expected result | Status |
+|---|---|---|---|---|
+| CONT-01 | Create contractor | Add a synthetic contractor without a CV | Record saves and appears in Contractors list | **Passed — user confirmed save for Alex Morgan test record** |
+| CV-01 | Upload | Attach a harmless dummy PDF under 10 MB to synthetic contractor | Upload succeeds; object remains private; storage path is recorded | Pending |
+| CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
+| CV-03 | Replace | Upload a second dummy PDF to the same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
+| CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
