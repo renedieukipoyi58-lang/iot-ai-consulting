@@ -470,3 +470,9 @@ During interactive testing, the user reported that client and project names in t
 - **Expense refresh persistence: PASS (user-reported).** User created the synthetic expense **Persistence Test Expense** (vendor Persistence Test Supplies LLC, amount $75.00, category Equipment, date 2026-12-30) and confirmed it remained visible in Expenses after refreshing the published admin dashboard.
 - This verifies that this synthetic expense record survives a page refresh in the tested browser session. It does not verify sign-out/sign-in persistence, cross-browser persistence, or linked-record behavior.
 - The synthetic expense remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real expense data was used.
+
+
+### Follow-ups refresh-persistence browser test — 2026-12-30
+- **Follow-up persistence: PASS (user-reported).** User created the synthetic follow-up **Persistence Test Follow-up** (details: "Testing follow-up persistence after refresh."; status Open; due date 2026-12-31) and confirmed it remained visible in Follow-ups after refreshing the published admin dashboard.
+- This verifies that this synthetic follow-up survives a page refresh in the tested browser session. It does not verify sign-out/sign-in persistence, cross-browser persistence, or linked client/project behavior.
+- The synthetic follow-up remains temporarily for further persistence checks; delete only this test record after the relevant checks are complete. No real customer data was used.
