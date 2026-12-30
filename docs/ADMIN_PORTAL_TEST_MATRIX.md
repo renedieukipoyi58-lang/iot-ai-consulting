@@ -28,7 +28,7 @@ Portal: https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
 | CV-01 | Upload | Create synthetic contractor with dummy PDF under 10 MB | Upload succeeds; object remains private; storage path is recorded | Pending |
 | CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
 | CV-03 | Replace | Upload second dummy PDF to same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
-| CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
+| CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | **Partially passed — user confirmed contractor record deleted; associated storage-object cleanup not independently verified** |
 | CV-05 | Deny | Request CV as unauthenticated or non-admin user | Storage policy denies access | Pending controlled negative test |
 | DATA-01 | Relationships | Add synthetic project, invoice, and activity linked to synthetic client/project | Relationship fields save correctly; displayed IDs/labels verified | **Partially tested — project CRUD and detail view passed; relationship behavior and invoice/activity links pending** |
 | SEC-01 | Anonymous API | Request business tables without user session | No business rows readable or writable | SQL grants verified; HTTP test pending |
@@ -114,3 +114,8 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 - **Cleanup verification: Pending.** The user has not yet confirmed whether the previous storage object was removed or whether a cleanup warning appeared. Do not treat the full CV-03 acceptance criterion as passed until this is checked.
 
 - User reported that no warning or error appeared after saving the replacement CV. This does not independently prove old-object deletion; cleanup verification remains pending.
+
+
+### Contractor deletion browser test update — 2026-12-30
+- **Contractor record deletion: PASS (user-reported).** User confirmed successful deletion of the synthetic Alex Morgan record.
+- **Associated CV cleanup: Pending.** The browser confirmation does not establish that the old and replacement CV objects were removed from private Storage. Verify object cleanup before marking CV-04 fully passed.
