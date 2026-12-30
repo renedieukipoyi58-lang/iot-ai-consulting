@@ -266,3 +266,14 @@ Applied and verified:
 - Successful GitHub Pages deployment confirms publication, not interactive behavior.
 - Login, OTP redirect, role denial, CRUD, signed CV download, replacement, and cleanup still require browser-based verification with synthetic records and a dummy CV.
 - No test records, CVs, or customer information were created or modified in this step.
+
+
+## Admin portal test plan and current handoff — 2026-12-30
+
+- Added a controlled verification matrix at docs/ADMIN_PORTAL_TEST_MATRIX.md (commit 280b7203384176a8d1b33863013941b0e5e059fe).
+- The matrix separates verified database/deployment facts from pending interactive tests. It covers OTP sign-in/redirect/sign-out, role denial, CRUD, CV upload/download/replacement/deletion, relationship fields, anonymous denial and RLS denial.
+- Tests require synthetic records and a harmless dummy PDF only. No live customer or applicant data should be used.
+- Current owner/admin roles remain equivalent for business data. No permission split has been implemented pending an explicit role matrix.
+- Auth leaked-password protection remains an outstanding dashboard/plan-dependent setting. Current Supabase security issue still reports it disabled.
+- Deployment run 52780434726 succeeded and includes the contractor CV portal changes. The latest documentation-triggered workflow run 52782181553 was still in progress at last check; the earlier successful deployment remains the verified publication of the CV code.
+- Browser login and end-to-end tests cannot be completed without the user opening the email magic link and interacting with the portal. Their status remains pending, not passed.
