@@ -323,3 +323,6 @@ These are UI-level checks using synthetic records; database integrity and broade
 
 - `Persistence Test Expense` — deleted successfully (user-confirmed).
 - Remaining cleanup: `Persistence Test Follow-up`.
+
+- `Persistence Test Follow-up` — deleted successfully (user-confirmed).
+- Cleanup status: all six temporary persistence records have been reported deleted by the user: `Persistence Test LLC`, `Persistence Test Project`, `Persistence Test Applicant`, `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`. Database-wide absence was not independently queried.
