@@ -543,3 +543,8 @@ During interactive testing, the user reported that client and project names in t
 
 ### Final contractor persistence reconfirmation — 2026-12-30
 - User reconfirmed `Persistence Test Applicant` remains visible in Contractors after signing out and back in. This corroborates the earlier contractor sign-out/sign-in persistence PASS.
+
+
+### Synthetic QA data cleanup — 2026-12-30
+- User confirmed deletion of temporary contractor `Persistence Test Applicant` from the Contractors module.
+- Remaining temporary persistence records to clean up: `Persistence Test LLC`, `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`.
