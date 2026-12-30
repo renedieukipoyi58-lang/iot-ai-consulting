@@ -168,3 +168,12 @@ The EXP-02 code correction adds expense vendor names to the shared detail-link c
 - **EXP-04 Delete: PASS (user-reported).** User confirmed the synthetic expense **Bluegrass Industrial Test Expense** disappeared from the Expenses list after deletion.
 - EXP-01 create, EXP-02 detail/read, EXP-03 update and EXP-04 delete are now all user-confirmed for the synthetic expense workflow.
 - Refresh persistence remains unverified. The test expense has been removed; no real expense records were used.
+
+
+## Follow-ups (activities)
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| FUP-01 | Create synthetic follow-up | PASS (user-reported) | User confirmed save successful. |
+| FUP-02 | Open follow-up details by clicking subject | FAIL initially (user-reported); fix committed, retest pending | `admin.html` now renders `activities.subject` as a clickable detail link. Commit `1c0d5991c2ecf3f5e75f764255f47e24c2f660c1`. |
+| FUP-03 | Edit follow-up | PENDING | Awaiting detail-view retest and edit verification. |
+| FUP-04 | Delete synthetic follow-up | PENDING | Test only after edit verification. |
