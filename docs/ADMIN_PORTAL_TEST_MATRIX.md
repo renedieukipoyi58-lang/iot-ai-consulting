@@ -83,7 +83,7 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 | CONT-01 | Create contractor | Add a synthetic contractor without a CV | Record saves and appears in Contractors list | **Passed — user confirmed save for Alex Morgan test record** |
 | CV-01 | Upload | Attach a harmless dummy PDF under 10 MB to synthetic contractor | Upload succeeds; object remains private; storage path is recorded | **Passed — user confirmed dummy PDF upload and save; storage privacy/path not independently inspected** |
 | CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
-| CV-03 | Replace | Upload a second dummy PDF to the same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
+| CV-03 | Replace | Upload a second dummy PDF to the same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | **Partially passed — user confirmed second dummy PDF save; old-object cleanup and stored path not independently verified** |
 | CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
 
 
@@ -107,3 +107,8 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 | CV-05 | Deny | Attempt CV access without an authorized admin session | Storage policy denies access | Pending controlled negative test |
 
 The contractor name/detail and CV download fixes are now browser-verified by user report on the published site. Deployment success alone was not used as test evidence. Storage privacy, signed-link expiry, replacement/deletion cleanup and unauthorized denial remain unverified.
+
+
+### CV replacement browser test update — 2026-12-30
+- **CV-03 upload/save: PASS (user-reported).** User uploaded a second harmless dummy PDF to the synthetic Alex Morgan contractor record and confirmed the save succeeded.
+- **Cleanup verification: Pending.** The user has not yet confirmed whether the previous storage object was removed or whether a cleanup warning appeared. Do not treat the full CV-03 acceptance criterion as passed until this is checked.
