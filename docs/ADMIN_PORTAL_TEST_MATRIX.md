@@ -217,3 +217,11 @@ The synthetic invoice is retained temporarily for further persistence checks; re
 | PERSIST-EXPENSE-01 | Create synthetic expense, refresh dashboard, reopen Expenses | **PASS (user-reported)** | User confirmed `Persistence Test Expense` remained visible after refreshing the page. Sign-out/sign-in, cross-browser persistence and linked-record behavior are not tested. |
 
 The synthetic expense is retained temporarily for further persistence checks; remove it after testing. No real expense data was used.
+
+
+## Follow-up refresh persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-FOLLOWUP-01 | Create synthetic follow-up, refresh dashboard, reopen Follow-ups | **PASS (user-reported)** | User confirmed **Persistence Test Follow-up** remained visible after refreshing the page. Sign-out/sign-in, cross-browser persistence and linked-record behavior are not tested. |
+
+The synthetic follow-up is retained temporarily for further persistence checks; remove it after testing. No real customer data was used.
