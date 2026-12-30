@@ -306,3 +306,8 @@ These are UI-level checks using synthetic records; database integrity and broade
 - Project → Follow-up (`Persistence Test Project` → `Persistence Test Follow-up`): PASS (user-confirmed). Project ↔ Follow-up relationship confirmed bidirectionally.
 
 - Contractor persistence reconfirmed: `Persistence Test Applicant` remains visible after sign-out/sign-in (user-confirmed).
+
+
+### Synthetic QA record cleanup — 2026-12-30
+- `Persistence Test Applicant` — deleted successfully (user-confirmed).
+- Pending cleanup: `Persistence Test LLC`, `Persistence Test Project`, `PERSIST-2026-001`, `Persistence Test Expense`, `Persistence Test Follow-up`.
