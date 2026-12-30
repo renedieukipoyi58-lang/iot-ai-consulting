@@ -109,3 +109,24 @@ Each product requires a product requirements document, user journeys, data model
 3. Build a test matrix and safely verify admin workflows.
 4. Resolve confirmed security findings and document before/after verification.
 5. Continue through the phases above, recording every step here.
+
+
+## Additional access-control inspection — 2026-12-30
+
+### RLS policy review
+- Business tables (`activities`, `clients`, `contractors`, `expenses`, `invoices`, `projects`) each have an authenticated-role `ALL` policy using `private.is_admin()` for both `USING` and `WITH CHECK`.
+- `profiles` has a SELECT policy allowing a user to read their own profile or an administrator to read all profiles.
+- Storage objects have an authenticated-role policy limited to the `private-business-files` bucket and `private.is_admin()`.
+- The `private.is_admin()` helper is SECURITY DEFINER, is in the non-exposed `private` schema, pins `search_path` to empty, and checks `auth.uid()` against `profiles.role IN ('owner','admin')`. This is a constrained pattern; keep its body and schema protections under review.
+
+### Grants review
+- The `anon` role currently has broad table-level SQL privileges on the public business tables (including SELECT/INSERT/UPDATE/DELETE and other table privileges).
+- RLS policies currently target `authenticated`, so the anonymous role does not match those business-table policies. Nevertheless, anonymous table grants are broader than needed and should be revoked as defense in depth, after confirming no anonymous workflow depends on them.
+- This is a configuration finding, not evidence of unauthorized data access.
+
+### Trigger review
+- No triggers were returned for tables in the `public` schema. The documented profile-creation trigger is expected to be attached to `auth.users`; this must be checked separately before relying on the README description.
+
+### Current risk / action
+- Do not connect public intake forms to these tables until their intended anonymous submission design is implemented with a dedicated, narrow, validated workflow (for example, a controlled Edge Function or a dedicated intake table/policy).
+- Next: verify the auth-user profile trigger, storage bucket configuration, Auth settings, and full admin CRUD paths. Then implement and test least-privilege changes with a documented rollback path.
