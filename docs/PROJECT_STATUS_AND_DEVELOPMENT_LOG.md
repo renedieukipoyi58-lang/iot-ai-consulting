@@ -500,3 +500,9 @@ During interactive testing, the user reported that client and project names in t
 - **Invoice authenticated-session persistence: PASS (user-reported).** Following sign-out and sign-in, the user confirmed the synthetic invoice **PERSIST-2026-001** remained visible in Invoices.
 - This verifies visibility of this test record after a fresh authenticated session in the tested browser. It does not establish cross-browser/device persistence, payment processing, or linked-record behavior.
 - The synthetic invoice remains temporarily for further testing; remove it after all planned persistence and relationship checks. No real financial data was used.
+
+
+### Expense sign-out/sign-in persistence browser test — 2026-12-30
+- **Expense authenticated-session persistence: PASS (user-reported).** Following sign-out and sign-in, the user confirmed the synthetic expense **Persistence Test Expense** remained visible in Expenses.
+- This verifies visibility of this test record after a fresh authenticated session in the tested browser. It does not establish cross-browser/device persistence, payment/accounting integration, or linked-record behavior.
+- The synthetic expense remains temporarily for further testing; remove it after all planned persistence and relationship checks. No real expense data was used.
