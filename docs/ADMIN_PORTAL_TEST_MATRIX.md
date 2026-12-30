@@ -130,3 +130,10 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 | INV-03 | Update invoice | Edit synthetic invoice and save | Updated values persist without duplicate | Pending |
 | INV-04 | Delete invoice | Delete synthetic invoice | Record disappears | Pending |
 
+
+
+### Invoice browser test update — 2026-12-30
+- **INV-02 Read/detail: PASS (user-reported).** User confirmed clicking the synthetic invoice number opens the invoice detail view.
+- **INV-03 Update: PASS (user-reported).** User changed the invoice description to `Updated synthetic invoice — edit functionality verification.` and confirmed the save succeeded.
+- **INV-04 Delete: Pending.** Next, delete only the synthetic test invoice and confirm it disappears from the list.
+- Refresh persistence and client/project relationship behavior remain unverified.
