@@ -233,3 +233,11 @@ The synthetic follow-up is retained temporarily for further persistence checks; 
 | PERSIST-AUTH-CLIENT-01 | Sign out, sign in again, reopen Clients | **PASS (user-reported)** | User confirmed Persistence Test LLC remained visible after signing back in. This does not test other modules, cross-browser access, or unauthorized-role denial. |
 
 The synthetic client is retained temporarily for further tests; remove it after testing. No real customer data was used.
+
+
+## Project sign-out/sign-in persistence — 2026-12-30
+| Test ID | Test | Result | Evidence / notes |
+|---|---|---|---|
+| PERSIST-AUTH-PROJECT-01 | Sign out, sign in again, reopen Projects | **PASS (user-reported)** | User confirmed Persistence Test Project remained visible after signing back in. This does not test other modules, cross-browser access, or unauthorized-role denial. |
+
+The synthetic project is retained temporarily for further tests; remove it after testing. No real project data was used.
