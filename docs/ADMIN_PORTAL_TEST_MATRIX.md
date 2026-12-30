@@ -21,10 +21,10 @@ Portal: https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
 | AUTH-03 | Redirect | Open email link in same browser session | Redirect returns to GitHub Pages admin portal and loads signed-in profile | Pending user browser test |
 | AUTH-04 | Unauthorized role | Use deliberately provisioned test account with role member | Portal signs user out and denies admin access | Pending controlled test account |
 | AUTH-05 | Sign out | Select Sign out, then refresh | Login screen appears; protected content is not displayed | Pending user browser test |
-| CRUD-01 | Create | Add synthetic client and save | Record appears once in list | Pending |
-| CRUD-02 | Read | Refresh section and open record | Saved values remain accurate | Pending |
-| CRUD-03 | Update | Change synthetic record and save | Updated values appear; no duplicate is created | Pending |
-| CRUD-04 | Delete | Delete synthetic record after confirmation | Record disappears; no-row mutation is reported as failure | Pending |
+| CRUD-01 | Create | Add synthetic client and save | Record appears once in list | **Passed — user confirmed save** |
+| CRUD-02 | Read | Return to list, locate and open the saved record; refresh persistence still to be checked | Record opens and saved values are visible | **Partially passed — user located and opened record; refresh not confirmed** |
+| CRUD-03 | Update | Change synthetic record and save | Updated values appear; no duplicate is created | **Passed — user confirmed save** |
+| CRUD-04 | Delete | Delete synthetic record after confirmation | Record disappears; no-row mutation is reported as failure | **Passed — user confirmed record disappeared** |
 | CV-01 | Upload | Create synthetic contractor with dummy PDF under 10 MB | Upload succeeds; object remains private; storage path is recorded | Pending |
 | CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
 | CV-03 | Replace | Upload second dummy PDF to same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
