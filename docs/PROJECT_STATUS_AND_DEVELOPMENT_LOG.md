@@ -409,3 +409,12 @@ During interactive testing, the user reported that client and project names in t
 ### Invoice deletion browser verification — 2026-12-30
 - **INV-04 Delete: PASS (user-reported).** User confirmed the synthetic invoice `TEST-2026-001` was deleted successfully from the admin portal.
 - Invoice create, detail/read, update and delete have now all been user-confirmed for the synthetic invoice workflow. Refresh persistence and linked client/project relationship behavior remain unverified. No real financial records were used.
+
+
+### Expenses module — create and detail-view issue — 2026-12-30
+- **EXP-01 Create: PASS (user-reported).** User confirmed a synthetic expense saved successfully using vendor name `Bluegrass Industrial Test Supplies LLC` and test-only information.
+- **EXP-02 Read/detail: FAIL (user-reported).** User reported the expense row/name is not clickable to open details.
+- Source review confirmed the shared detail-link condition covered client/project names, contractor names and invoice numbers, but not expense vendor names. The detail modal uses the configured expense fields; vendor, category and expense date now have explicit readable labels.
+- Code fix committed to `admin.html` in commit `fba350a0af5c2a24e0173f3cb82e737e3ad72b1e`: expense vendor names now open the shared record detail view.
+- **Deployment and browser retest pending.** Do not mark EXP-02 passed until the published portal is refreshed and the user confirms the detail view opens.
+- Continue with synthetic data only; do not edit or delete real expense records.
