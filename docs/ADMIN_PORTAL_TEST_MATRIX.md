@@ -320,3 +320,6 @@ These are UI-level checks using synthetic records; database integrity and broade
 
 - `PERSIST-2026-001` — deleted successfully (user-confirmed).
 - Remaining cleanup: `Persistence Test Expense`, `Persistence Test Follow-up`.
+
+- `Persistence Test Expense` — deleted successfully (user-confirmed).
+- Remaining cleanup: `Persistence Test Follow-up`.
