@@ -518,3 +518,9 @@ During interactive testing, the user reported that client and project names in t
 - **Project → Client relationship: PASS (user-reported).** In the `Persistence Test Project` detail view, the user confirmed the `Persistence Test LLC` client is visible.
 - **Invoice → Client relationship: PASS (user-reported).** In invoice `PERSIST-2026-001`, the user confirmed the `Persistence Test LLC` client can be seen/selected.
 - These checks establish the visible client association in the tested UI; they do not independently verify database foreign-key integrity, all relationship operations, or cross-role access. Synthetic test records only.
+
+
+### Relationship testing — 2026-12-30
+- User-confirmed: `PERSIST-2026-001` displays/links to `Persistence Test LLC` as its client.
+- User-confirmed: `PERSIST-2026-001` displays/links to `Persistence Test Project` as its project.
+- Reverse project-to-invoice relationship visibility remains under test; no claim yet that the invoice appears from the project detail view.
