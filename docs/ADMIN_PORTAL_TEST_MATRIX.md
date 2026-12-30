@@ -94,3 +94,16 @@ Phase 1 admin portal verification is complete only after all applicable AUTH, CR
 - Code correction: signed CV download now navigates the current tab to the signed URL, avoiding a new-tab popup initiated after an asynchronous request.
 - **Status: code committed; Pages deployment and browser retest pending.**
 - CV-02 remains pending until the user confirms the dummy PDF downloads.
+
+
+## Contractor detail and download browser retest — 2026-12-30
+
+| ID | Area | Procedure | Expected result | Status |
+|---|---|---|---|---|
+| CONT-DETAIL | Contractor detail | Click synthetic Alex Morgan applicant name in Contractors list | Correct contractor detail view opens | **Passed — user confirmed after successful Pages deployment** |
+| CV-02 | Download | Select Download CV for the synthetic contractor | Temporary signed download works for authorized admin | **Passed — user confirmed dummy file downloaded successfully** |
+| CV-03 | Replace | Upload a second dummy PDF to the same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
+| CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
+| CV-05 | Deny | Attempt CV access without an authorized admin session | Storage policy denies access | Pending controlled negative test |
+
+The contractor name/detail and CV download fixes are now browser-verified by user report on the published site. Deployment success alone was not used as test evidence. Storage privacy, signed-link expiry, replacement/deletion cleanup and unauthorized denial remain unverified.
