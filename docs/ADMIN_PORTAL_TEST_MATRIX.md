@@ -326,3 +326,15 @@ These are UI-level checks using synthetic records; database integrity and broade
 
 - `Persistence Test Follow-up` — deleted successfully (user-confirmed).
 - Cleanup status: all six temporary persistence records have been reported deleted by the user: `Persistence Test LLC`, `Persistence Test Project`, `Persistence Test Applicant`, `PERSIST-2026-001`, `Persistence Test Expense`, and `Persistence Test Follow-up`. Database-wide absence was not independently queried.
+
+
+### Security/access-control review — initial checks (2026-12-30)
+- RLS enabled on all seven business tables.
+- Business tables (`activities`, `clients`, `contractors`, `expenses`, `invoices`, `projects`) use authenticated policies gated by `private.is_admin()` for reads and writes.
+- Profiles SELECT policy permits a user to read their own profile or an admin to read all profiles; authenticated profile writes are not granted.
+- `private.is_admin()` is SECURITY DEFINER, in private schema, with empty search_path.
+- Private CV bucket `private-business-files` has `public=false`; its `storage.objects` policy requires authenticated admin status for all operations.
+- Catalog shows anon grants on `storage.objects` but no anon RLS policy; negative API test is still required. No permission changes made.
+- Current profile role count: one owner, zero member accounts. Member-vs-admin database and CV access tests are BLOCKED pending a separate test-member account.
+- Supabase security advisor: one warning, leaked-password protection disabled. No other security issues returned.
+- Review was read-only; no production settings or data were modified.
