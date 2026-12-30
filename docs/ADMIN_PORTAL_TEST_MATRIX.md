@@ -1,0 +1,60 @@
+# Admin Portal Verification Matrix
+
+Date: 2026-12-30
+Environment: GitHub Pages + Supabase project iot-ai-consulting
+Portal: https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
+
+## Test rules
+
+- Use synthetic business data only. Do not enter real customer, applicant, financial-account, or sensitive personal information.
+- Use a harmless dummy PDF (no personal details) for CV upload tests.
+- Never share passwords, OTPs, magic links, session tokens, or signed storage URLs in chat or GitHub.
+- Remove synthetic records and the dummy file after the test; verify cleanup.
+- A successful GitHub Actions deployment is not evidence that the browser workflow itself passed.
+
+## Test cases
+
+| ID | Area | Procedure | Expected result | Status |
+|---|---|---|---|---|
+| AUTH-01 | Portal access | Open portal in private/incognito browser session | Login screen appears; no business data visible before authentication | Pending user browser test |
+| AUTH-02 | OTP request | Enter authorized owner email and request magic link | Supabase sends one-time sign-in link; unknown email does not create a user | Pending user inbox test |
+| AUTH-03 | Redirect | Open email link in same browser session | Redirect returns to GitHub Pages admin portal and loads signed-in profile | Pending user browser test |
+| AUTH-04 | Unauthorized role | Use deliberately provisioned test account with role member | Portal signs user out and denies admin access | Pending controlled test account |
+| AUTH-05 | Sign out | Select Sign out, then refresh | Login screen appears; protected content is not displayed | Pending user browser test |
+| CRUD-01 | Create | Add synthetic client and save | Record appears once in list | Pending |
+| CRUD-02 | Read | Refresh section and open record | Saved values remain accurate | Pending |
+| CRUD-03 | Update | Change synthetic record and save | Updated values appear; no duplicate is created | Pending |
+| CRUD-04 | Delete | Delete synthetic record after confirmation | Record disappears; no-row mutation is reported as failure | Pending |
+| CV-01 | Upload | Create synthetic contractor with dummy PDF under 10 MB | Upload succeeds; object remains private; storage path is recorded | Pending |
+| CV-02 | Download | Select Download CV | Temporary signed download works for authorized admin | Pending |
+| CV-03 | Replace | Upload second dummy PDF to same synthetic contractor | Row points to new object; old object removed or cleanup warning shown | Pending |
+| CV-04 | Delete | Delete synthetic contractor | Row disappears and associated file removed or cleanup warning shown | Pending |
+| CV-05 | Deny | Request CV as unauthenticated or non-admin user | Storage policy denies access | Pending controlled negative test |
+| DATA-01 | Relationships | Add synthetic project, invoice, and activity linked to synthetic client/project | Relationship fields save correctly; displayed IDs/labels verified | Pending |
+| SEC-01 | Anonymous API | Request business tables without user session | No business rows readable or writable | SQL grants verified; HTTP test pending |
+| SEC-02 | RLS | Attempt business-table DML as normal authenticated member | RLS denies operation | Policy inspection verified; live request test pending |
+
+## Current verified facts
+
+- All seven public business tables have RLS enabled.
+- Anonymous role has no direct table privileges on those seven tables.
+- Authenticated retains SELECT/INSERT/UPDATE/DELETE on business record tables; RLS remains the authorization gate.
+- Profiles table is SELECT-only for authenticated clients; private auth trigger creates default profiles.
+- Authenticated TRUNCATE, REFERENCES, and TRIGGER privileges were revoked from all seven tables.
+- Private CV bucket accepts PDF, DOC, and DOCX and is limited to 10 MiB.
+- Storage object access is restricted by an authenticated-admin policy.
+- Admin code includes short-lived signed CV download links and replacement/deletion cleanup attempts.
+- GitHub Pages deployment run 52780434726 completed successfully and includes contractor CV code.
+
+## Known gaps / manual configuration
+
+- Supabase Security Issues reports leaked-password protection disabled. Supabase documentation says this HaveIBeenPwned check is available on Pro plan and above. Confirm plan eligibility and enable it in Authentication password-security settings if available.
+- Confirm Auth Site URL and redirect allow-list include:
+  - https://renedieukipoyi58-lang.github.io/iot-ai-consulting
+  - https://renedieukipoyi58-lang.github.io/iot-ai-consulting/admin.html
+- Owner and admin currently have equivalent business-table permissions. Decide a role matrix before inviting additional staff.
+- Browser-based tests remain pending until actually performed. Do not mark a test passed based on code inspection alone.
+
+## Sign-off criteria
+
+Phase 1 admin portal verification is complete only after all applicable AUTH, CRUD, CV, DATA, and SEC tests pass, failures are fixed and retested, synthetic records/files are removed, and evidence is recorded here and in the main development log.
