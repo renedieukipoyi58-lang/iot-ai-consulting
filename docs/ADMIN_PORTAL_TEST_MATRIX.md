@@ -298,3 +298,5 @@ These are UI-level checks using synthetic records; database integrity and broade
 - Reverse visibility from client/project details: pending.
 
 - Client → Project (`Persistence Test LLC` → `Persistence Test Project`): PASS (user-confirmed). Client ↔ Project relationship confirmed bidirectionally.
+
+- Client → Invoice (`Persistence Test LLC` → `PERSIST-2026-001`): PASS (user-confirmed). Client ↔ Invoice relationship confirmed bidirectionally.
