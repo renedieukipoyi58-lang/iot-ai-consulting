@@ -155,3 +155,10 @@ The contractor name/detail and CV download fixes are now browser-verified by use
 | EXP-04 | Delete expense | Delete only the synthetic expense | Record disappears | Pending |
 
 The EXP-02 code correction adds expense vendor names to the shared detail-link condition and improves labels for expense-specific fields. Commit: `fba350a0af5c2a24e0173f3cb82e737e3ad72b1e`. Browser verification is still required after deployment. Use synthetic records only.
+
+
+### Expenses browser test update — 2026-12-30
+- **EXP-02 Read/detail: PASS (user-reported).** User confirmed the synthetic expense vendor name **Bluegrass Industrial Test Supplies LLC** opens its detail view on the published portal after refresh.
+- **EXP-03 Update: PASS (user-reported).** User changed the description to `Updated synthetic expense — edit functionality verification.` and confirmed the save succeeded.
+- **EXP-04 Delete: Pending.** Delete only the synthetic expense and confirm it disappears from the list.
+- EXP-01 create, EXP-02 detail/read and EXP-03 update are user-confirmed. Refresh persistence remains unverified; no real expense records were used.
